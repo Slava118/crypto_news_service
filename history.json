@@ -1,24 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2026-11-29",
-    "title": "Former Binance CEO Changpeng Zhao Threatens Legal Action Over Netflix FTX Show",
-    "summary": "Former Binance CEO Changpeng Zhao called the Netflix show 'The Altruists' outrageously false and akin to defamation, stating he is consulting lawyers regarding the depiction. Zhao suggested the series may be attempting to shift public perception ahead of a potential pardon push for convicted FTX founder Sam Bankman-Fried.",
-    "score": 8,
-    "sentiment": 2,
-    "impact": "long_game",
-    "topics": [
-      "corporate",
-      "regulation"
-    ],
-    "urls": [
-      "https://coindesk.com/business/2026/11/29/former-binance-boss-cz-blasts-outrageously-false-netflix-ftx-show-the-altruists",
-      "https://theblock.co/news/business/2026-11-28-cz-says-netflixs-the-altruists-is-basically-defamation-says-he-is-talking-to-lawyers-447599"
-    ],
-    "reserved_at": "2026-11-29T12:53:44.679621+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4116,6 +4099,23 @@
       "urls": [
         "https://decrypt.co/384104/ethereum-sets-december-15-date-for-delayed-glamsterdam-testnet-upgrade",
         "https://theblock.co/news/ecosystems/2026-11-27-ethereum-devs-schedule-glamsterdam-upgrade-hoodi-447051"
+      ]
+    },
+    {
+      "id": 549,
+      "day": "2026-11-29",
+      "title": "Former Binance CEO Changpeng Zhao Threatens Legal Action Over Netflix FTX Show",
+      "summary": "Former Binance CEO Changpeng Zhao called the Netflix show 'The Altruists' outrageously false and akin to defamation, stating he is consulting lawyers regarding the depiction. Zhao suggested the series may be attempting to shift public perception ahead of a potential pardon push for convicted FTX founder Sam Bankman-Fried.",
+      "score": 8,
+      "sentiment": 2,
+      "impact": "long_game",
+      "topics": [
+        "corporate",
+        "regulation"
+      ],
+      "urls": [
+        "https://coindesk.com/business/2026/11/29/former-binance-boss-cz-blasts-outrageously-false-netflix-ftx-show-the-altruists",
+        "https://theblock.co/news/business/2026-11-28-cz-says-netflixs-the-altruists-is-basically-defamation-says-he-is-talking-to-lawyers-447599"
       ]
     }
   ]
