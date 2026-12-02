@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-03",
+    "title": "California AG Sues Kalshi as Illegal Gambling Operation, Accusing Platform of Casino-Style Risk",
+    "summary": "The California Attorney General has filed a lawsuit against prediction market Kalshi, accusing the firm of operating an illegal gambling business and putting casino-style risk inside consumers' pockets. The state action follows similar regulatory pressures and ordered shutdowns across multiple jurisdictions.",
+    "score": 8,
+    "sentiment": 2,
+    "impact": "long_game",
+    "topics": [
+      "regulation",
+      "stablecoins"
+    ],
+    "urls": [
+      "https://coindesk.com/policy/2026/12/02/california-calls-out-kalshi-as-illegal-gambling-operation-in-latest-state-lawsuit",
+      "https://theblock.co/news/regulation/2026-12-02-california-ag-sues-kalshi-accusing-prediction-market-putting-casino-inside-consumers-pockets-449540"
+    ],
+    "reserved_at": "2026-12-02T23:44:39.493739+00:00"
+  },
   "posts": [
     {
       "id": 1,
