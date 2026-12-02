@@ -1,24 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2026-12-03",
-    "title": "FBI Issues Warning Over Fake European Venture Capitalists Targeting US Startups in Crypto Theft Scheme",
-    "summary": "The FBI has issued a public warning regarding fraudulent European venture capital firms targeting U.S. startups. Scammers reportedly spend months negotiating fake investment deals before demanding that founders prove their crypto holdings, resulting in significant asset thefts.",
-    "score": 8,
-    "sentiment": 3,
-    "impact": "long_game",
-    "topics": [
-      "regulation",
-      "security"
-    ],
-    "urls": [
-      "https://decrypt.co/384410/fbi-warns-fake-european-vcs-are-luring-us-startups-into-crypto-scams",
-      "https://theblock.co/news/regulation/2026-12-02-fbi-warns-fake-european-vcs-are-targeting-us-startups-in-crypto-theft-scheme-449026"
-    ],
-    "reserved_at": "2026-12-02T23:45:43.164770+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4201,6 +4184,23 @@
       "urls": [
         "https://coindesk.com/policy/2026/12/02/california-calls-out-kalshi-as-illegal-gambling-operation-in-latest-state-lawsuit",
         "https://theblock.co/news/regulation/2026-12-02-california-ag-sues-kalshi-accusing-prediction-market-putting-casino-inside-consumers-pockets-449540"
+      ]
+    },
+    {
+      "id": 554,
+      "day": "2026-12-03",
+      "title": "FBI Issues Warning Over Fake European Venture Capitalists Targeting US Startups in Crypto Theft Scheme",
+      "summary": "The FBI has issued a public warning regarding fraudulent European venture capital firms targeting U.S. startups. Scammers reportedly spend months negotiating fake investment deals before demanding that founders prove their crypto holdings, resulting in significant asset thefts.",
+      "score": 8,
+      "sentiment": 3,
+      "impact": "long_game",
+      "topics": [
+        "regulation",
+        "security"
+      ],
+      "urls": [
+        "https://decrypt.co/384410/fbi-warns-fake-european-vcs-are-luring-us-startups-into-crypto-scams",
+        "https://theblock.co/news/regulation/2026-12-02-fbi-warns-fake-european-vcs-are-targeting-us-startups-in-crypto-theft-scheme-449026"
       ]
     }
   ]
