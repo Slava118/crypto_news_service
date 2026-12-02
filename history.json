@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-03",
+    "title": "FBI Issues Warning Over Fake European Venture Capitalists Targeting US Startups in Crypto Theft Scheme",
+    "summary": "The FBI has issued a public warning regarding fraudulent European venture capital firms targeting U.S. startups. Scammers reportedly spend months negotiating fake investment deals before demanding that founders prove their crypto holdings, resulting in significant asset thefts.",
+    "score": 8,
+    "sentiment": 3,
+    "impact": "long_game",
+    "topics": [
+      "regulation",
+      "security"
+    ],
+    "urls": [
+      "https://decrypt.co/384410/fbi-warns-fake-european-vcs-are-luring-us-startups-into-crypto-scams",
+      "https://theblock.co/news/regulation/2026-12-02-fbi-warns-fake-european-vcs-are-targeting-us-startups-in-crypto-theft-scheme-449026"
+    ],
+    "reserved_at": "2026-12-02T23:45:43.164770+00:00"
+  },
   "posts": [
     {
       "id": 1,
