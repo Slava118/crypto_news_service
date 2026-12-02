@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-02",
+    "title": "Binance Retained Executive Linked to Drug Traffickers Following U.S. Settlement",
+    "summary": "Internal records indicate Binance kept a Latin American executive on staff for over a year after U.S. authorities flagged suspicious transactions involving accounts linked to drug traffickers, despite having agreed to a massive U.S. settlement.",
+    "score": 9,
+    "sentiment": 2,
+    "impact": "market_mover",
+    "topics": [
+      "security",
+      "regulation"
+    ],
+    "urls": [
+      "https://coindesk.com/policy/2026/12/01/binance-executive-handled-funds-linked-to-drug-traffickers-after-usd4-3-billion-u-s-settlement",
+      "https://decrypt.co/384377/binance-executive-moved-money-drug-traffickers-nyt"
+    ],
+    "reserved_at": "2026-12-02T00:59:27.029823+00:00"
+  },
   "posts": [
     {
       "id": 1,
