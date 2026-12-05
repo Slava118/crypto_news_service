@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-06",
+    "title": "Kraken Parent Payward Clears Key Hurdle to Become U.S. Crypto Trust Bank",
+    "summary": "Kraken parent company Payward has secured conditional approval from the OCC to become a national trust bank. The proposed institution would offer federally regulated cryptocurrency custody services to both institutional and individual clients.",
+    "score": 8,
+    "sentiment": 4,
+    "impact": "long_game",
+    "topics": [
+      "regulation",
+      "corporate"
+    ],
+    "urls": [
+      "https://coindesk.com/policy/2026/12/04/kraken-parent-payward-clears-key-hurdle-to-become-u-s-crypto-trust-bank",
+      "https://theblock.co/news/business/2026-12-05-kraken-parent-payward-wins-conditional-occ-approval-for-national-trust-bank-450777"
+    ],
+    "reserved_at": "2026-12-05T21:05:25.892060+00:00"
+  },
   "posts": [
     {
       "id": 1,
