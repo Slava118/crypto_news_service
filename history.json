@@ -1,7 +1,23 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-05",
+    "title": "CFTC Issues Final Rule on Prediction Markets to Protect Public Interest",
+    "summary": "The U.S. Commodity Futures Trading Commission has issued a final rule outlining standards to ensure prediction market trades are in the public interest, detailing prohibitions on contracts related to gaming, war, terrorism, and assassination.",
+    "score": 8,
+    "sentiment": 3,
+    "impact": "long_game",
+    "topics": [
+      "regulation"
+    ],
+    "urls": [
+      "https://coindesk.com/policy/2026/12/04/u-s-cftc-issues-prediction-markets-rule-to-ensure-trades-are-in-public-interest",
+      "https://theblock.co/news/regulation/2026-12-04-cftc-moves-to-cement-sports-betting-oversight-with-public-interest-rule-450651"
+    ],
+    "reserved_at": "2026-12-05T12:53:04.050091+00:00"
+  },
   "posts": [
     {
       "id": 1,
