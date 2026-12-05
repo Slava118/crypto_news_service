@@ -1,24 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2026-12-05",
-    "title": "Trump Media Transfers $25 Million to Cover Margin Call on Bitcoin-Backed Loan",
-    "summary": "Trump Media sent $25 million to cover a margin call from Blockchain.com on its bitcoin-backed loan following a sharp decline in Bitcoin's price. The company had previously secured millions in financing against its bitcoin holdings to retire outstanding convertible notes.",
-    "score": 9,
-    "sentiment": 2,
-    "impact": "market_mover",
-    "topics": [
-      "corporate",
-      "flows"
-    ],
-    "urls": [
-      "https://theblock.co/news/business/2026-12-04-trump-media-25-million-margin-call-blockchain-com-bitcoin-loan-450761",
-      "https://coindesk.com/markets/2026/12/04/trump-media-hit-reportedly-hit-by-margin-call-on-bitcoin-backed-usd200-million-loan"
-    ],
-    "reserved_at": "2026-12-05T12:52:33.783303+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4218,6 +4201,23 @@
       "urls": [
         "https://decrypt.co/384410/fbi-warns-fake-european-vcs-are-luring-us-startups-into-crypto-scams",
         "https://theblock.co/news/regulation/2026-12-02-fbi-warns-fake-european-vcs-are-targeting-us-startups-in-crypto-theft-scheme-449026"
+      ]
+    },
+    {
+      "id": 555,
+      "day": "2026-12-05",
+      "title": "Trump Media Transfers $25 Million to Cover Margin Call on Bitcoin-Backed Loan",
+      "summary": "Trump Media sent $25 million to cover a margin call from Blockchain.com on its bitcoin-backed loan following a sharp decline in Bitcoin's price. The company had previously secured millions in financing against its bitcoin holdings to retire outstanding convertible notes.",
+      "score": 9,
+      "sentiment": 2,
+      "impact": "market_mover",
+      "topics": [
+        "corporate",
+        "flows"
+      ],
+      "urls": [
+        "https://theblock.co/news/business/2026-12-04-trump-media-25-million-margin-call-blockchain-com-bitcoin-loan-450761",
+        "https://coindesk.com/markets/2026/12/04/trump-media-hit-reportedly-hit-by-margin-call-on-bitcoin-backed-usd200-million-loan"
       ]
     }
   ]
