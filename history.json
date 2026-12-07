@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-07",
+    "title": "Ethereum Foundation Urges Tornado Cash Users to Withdraw Due to Curve Flaw",
+    "summary": "The Ethereum Foundation and co-founder Vitalik Buterin warned that elliptic curve cryptography underlying validators and privacy tools like Tornado Cash is no longer comfortably safe, with Buterin noting that whisper networks suggest math has been significantly weakened. Users were advised to withdraw funds over coming weeks.",
+    "score": 8,
+    "sentiment": 2,
+    "impact": "market_mover",
+    "topics": [
+      "security",
+      "onchain"
+    ],
+    "urls": [
+      "https://decrypt.co/384656/tornado-cash-users-told-to-calmly-withdraw-as-ethereum-foundation-flags-bn254-flaw",
+      "https://theblock.co/news/ecosystems/2026-12-06-ethereum-foundation-says-widely-used-cryptography-is-weak-urges-tornado-cash-users-to-withdraw-funds-450811"
+    ],
+    "reserved_at": "2026-12-07T10:55:00.582993+00:00"
+  },
   "posts": [
     {
       "id": 1,
