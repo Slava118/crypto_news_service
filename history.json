@@ -1,24 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2026-12-07",
-    "title": "NSA Weighs Crypto Research Curbs After AI Uncovers Vulnerabilities",
-    "summary": "The U.S. National Security Agency is weighing sweeping restrictions and security clearances on AI-powered cryptography research, following reports that models from Google, OpenAI, and Anthropic have paused certain work. While AI labs confirmed their discoveries identified underlying mathematical weaknesses, they stated the findings pose no immediate threat to post-quantum standards.",
-    "score": 9,
-    "sentiment": 2,
-    "impact": "market_mover",
-    "topics": [
-      "security",
-      "tech"
-    ],
-    "urls": [
-      "https://decrypt.co/384661/nsa-weighs-security-clearances-for-ai-cryptography-research-report",
-      "https://theblock.co/news/regulation/2026-12-06-nsa-weighs-restrictions-on-ai-powered-cryptography-research-as-google-openai-and-anthropic-pause-work-reuters-450823"
-    ],
-    "reserved_at": "2026-12-07T10:53:59.172528+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4285,6 +4268,23 @@
       "urls": [
         "https://cointelegraph.com/news/openai-anthropic-say-cryptography-has-weaknesses-but-faces-no-immediate-threat",
         "https://theblock.co/news/ecosystems/2026-12-05-openai-anthropic-say-their-ai-models-found-weaknesses-in-internet-cryptography-as-binance-river-move-coins-450786"
+      ]
+    },
+    {
+      "id": 559,
+      "day": "2026-12-07",
+      "title": "NSA Weighs Crypto Research Curbs After AI Uncovers Vulnerabilities",
+      "summary": "The U.S. National Security Agency is weighing sweeping restrictions and security clearances on AI-powered cryptography research, following reports that models from Google, OpenAI, and Anthropic have paused certain work. While AI labs confirmed their discoveries identified underlying mathematical weaknesses, they stated the findings pose no immediate threat to post-quantum standards.",
+      "score": 9,
+      "sentiment": 2,
+      "impact": "market_mover",
+      "topics": [
+        "security",
+        "tech"
+      ],
+      "urls": [
+        "https://decrypt.co/384661/nsa-weighs-security-clearances-for-ai-cryptography-research-report",
+        "https://theblock.co/news/regulation/2026-12-06-nsa-weighs-restrictions-on-ai-powered-cryptography-research-as-google-openai-and-anthropic-pause-work-reuters-450823"
       ]
     }
   ]
