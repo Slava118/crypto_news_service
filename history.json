@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-08",
+    "title": "DTCC and Broadridge Bring Onchain Proxy Voting to Tokenized Stocks",
+    "summary": "The DTCC and Broadridge are partnering to bring proxy voting onchain for tokenized equities in 2027, subject to regulatory approval, connecting blockchain-based shares with standard shareholder governance rights.",
+    "score": 8,
+    "sentiment": 4,
+    "impact": "long_game",
+    "topics": [
+      "tokenizedstocks",
+      "adoption"
+    ],
+    "urls": [
+      "https://coindesk.com/business/2026/12/07/dtcc-s-tokenized-stocks-are-getting-shareholder-voting-with-broadridge-s-help",
+      "https://theblock.co/news/business/2026-12-07-dtcc-broadridge-onchain-proxy-voting-tokenized-equities-451118"
+    ],
+    "reserved_at": "2026-12-08T00:21:57.604685+00:00"
+  },
   "posts": [
     {
       "id": 1,
