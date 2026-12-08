@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-08",
+    "title": "Financial Heavyweights Back Bitcoin Developers' Quantum Defense Plan",
+    "summary": "BlackRock, Coinbase, Strategy, and Galaxy have joined the Bitcoin Security Consortium to fund, review, and test developers' plans to upgrade the Bitcoin network with post-quantum signatures to protect against future cryptographic threats.",
+    "score": 8,
+    "sentiment": 4,
+    "impact": "long_game",
+    "topics": [
+      "tech",
+      "security"
+    ],
+    "urls": [
+      "https://decrypt.co/384739/blackrock-coinbase-galaxy-bitcoin-quantum-defense-plan",
+      "https://theblock.co/news/ecosystems/2026-12-07-bitcoin-security-consortium-blackrock-coinbase-strategy-post-quantum-signatures-451113"
+    ],
+    "reserved_at": "2026-12-08T00:20:56.578195+00:00"
+  },
   "posts": [
     {
       "id": 1,
