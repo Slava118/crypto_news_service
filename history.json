@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-09",
+    "title": "U.S. Department of Labor Finalizes Rule Permitting Crypto in 401(k) Retirement Plans",
+    "summary": "The U.S. Department of Labor has finalized a rule enabling retirement plan fiduciaries to evaluate alternative investments such as digital assets for federal 401(k) accounts. The guidance clarifies the evaluation process without mandating that employers offer cryptocurrencies to plan participants.",
+    "score": 9,
+    "sentiment": 4,
+    "impact": "long_game",
+    "topics": [
+      "regulation",
+      "corporate"
+    ],
+    "urls": [
+      "https://coindesk.com/policy/2026/12/08/u-s-finalizes-401-k-rule-allowing-crypto-in-retirement-plans-even-as-market-slides",
+      "https://theblock.co/news/regulation/2026-12-08-department-of-labor-clears-regulatory-path-for-crypto-in-401ks-despite-volatility-concerns-451607"
+    ],
+    "reserved_at": "2026-12-08T22:58:15.550686+00:00"
+  },
   "posts": [
     {
       "id": 1,
