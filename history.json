@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-09",
+    "title": "U.S. SEC Proposes Comprehensive Broker-Dealer Custody and Capital Framework for Crypto",
+    "summary": "The U.S. SEC has proposed new rules to integrate digital assets and tokenized securities into broker-dealer financial responsibility frameworks. The proposal establishes capital and customer protection standards, including specific haircut tests for crypto commodities and payment stablecoins.",
+    "score": 9,
+    "sentiment": 4,
+    "impact": "long_game",
+    "topics": [
+      "regulation",
+      "corporate"
+    ],
+    "urls": [
+      "https://coindesk.com/policy/2026/12/08/u-s-sec-proposes-framework-for-broker-dealers-handling-non-security-tokenized-assets",
+      "https://theblock.co/news/markets/2026-12-08-sec-proposes-broker-dealer-financial-responsibility-rules-crypto-assets-451551"
+    ],
+    "reserved_at": "2026-12-08T22:59:16.876529+00:00"
+  },
   "posts": [
     {
       "id": 1,
