@@ -1,24 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2026-12-08",
-    "title": "Tempo Forms Post-Quantum Security Alliance with Coinbase, Stripe, and Uniswap",
-    "summary": "Tempo has formed a Post-Quantum Security Group alongside founding members Stripe, Coinbase, and Uniswap. The coalition will work toward aligning on common post-quantum security standards and aims to upgrade the infrastructure supporting Tempo by the first quarter of 2027.",
-    "score": 8,
-    "sentiment": 4,
-    "impact": "long_game",
-    "topics": [
-      "tech",
-      "adoption"
-    ],
-    "urls": [
-      "https://cointelegraph.com/news/tempo-forms-post-quantum-alliance-with-stripe-coinbase-uniswap",
-      "https://theblock.co/news/business/2026-12-08-tempo-post-quantum-group-451229"
-    ],
-    "reserved_at": "2026-12-08T11:34:36.722458+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4353,6 +4336,23 @@
       "urls": [
         "https://coindesk.com/business/2026/12/07/dtcc-s-tokenized-stocks-are-getting-shareholder-voting-with-broadridge-s-help",
         "https://theblock.co/news/business/2026-12-07-dtcc-broadridge-onchain-proxy-voting-tokenized-equities-451118"
+      ]
+    },
+    {
+      "id": 563,
+      "day": "2026-12-08",
+      "title": "Tempo Forms Post-Quantum Security Alliance with Coinbase, Stripe, and Uniswap",
+      "summary": "Tempo has formed a Post-Quantum Security Group alongside founding members Stripe, Coinbase, and Uniswap. The coalition will work toward aligning on common post-quantum security standards and aims to upgrade the infrastructure supporting Tempo by the first quarter of 2027.",
+      "score": 8,
+      "sentiment": 4,
+      "impact": "long_game",
+      "topics": [
+        "tech",
+        "adoption"
+      ],
+      "urls": [
+        "https://cointelegraph.com/news/tempo-forms-post-quantum-alliance-with-stripe-coinbase-uniswap",
+        "https://theblock.co/news/business/2026-12-08-tempo-post-quantum-group-451229"
       ]
     }
   ]
