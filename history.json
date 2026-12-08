@@ -1,24 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2026-12-08",
-    "title": "Singapore's DBS Bank Launches Tokenized Physical Gold for Retail Investors",
-    "summary": "DBS has launched the Physical Gold Token, becoming the first bank in Singapore to offer tokenized physical gold to retail investors. DBS and POSB customers can trade the tokens through the digibank app, with each token backed by one gram of bullion stored in a DBS vault in Singapore.",
-    "score": 8,
-    "sentiment": 4,
-    "impact": "long_game",
-    "topics": [
-      "adoption",
-      "tokenizedstocks"
-    ],
-    "urls": [
-      "https://cointelegraph.com/news/dbs-launches-tokenized-physical-gold-singaporean-retail-investors",
-      "https://theblock.co/news/business/2026-12-08-dbs-tokenized-physical-gold-451224"
-    ],
-    "reserved_at": "2026-12-08T11:35:37.817107+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4370,6 +4353,23 @@
       "urls": [
         "https://cointelegraph.com/news/tempo-forms-post-quantum-alliance-with-stripe-coinbase-uniswap",
         "https://theblock.co/news/business/2026-12-08-tempo-post-quantum-group-451229"
+      ]
+    },
+    {
+      "id": 564,
+      "day": "2026-12-08",
+      "title": "Singapore's DBS Bank Launches Tokenized Physical Gold for Retail Investors",
+      "summary": "DBS has launched the Physical Gold Token, becoming the first bank in Singapore to offer tokenized physical gold to retail investors. DBS and POSB customers can trade the tokens through the digibank app, with each token backed by one gram of bullion stored in a DBS vault in Singapore.",
+      "score": 8,
+      "sentiment": 4,
+      "impact": "long_game",
+      "topics": [
+        "adoption",
+        "tokenizedstocks"
+      ],
+      "urls": [
+        "https://cointelegraph.com/news/dbs-launches-tokenized-physical-gold-singaporean-retail-investors",
+        "https://theblock.co/news/business/2026-12-08-dbs-tokenized-physical-gold-451224"
       ]
     }
   ]
