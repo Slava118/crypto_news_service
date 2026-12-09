@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-09",
+    "title": "Anthropic Restricts Claude Models from Code-Breaking and Cryptography Research",
+    "summary": "Anthropic has updated its restrictions to prevent its Claude AI models from being used to develop new or improved methods for breaking widely used cryptography. The decision aims to protect digital security while permitting standard cybersecurity work.",
+    "score": 8,
+    "sentiment": 3,
+    "impact": "long_game",
+    "topics": [
+      "tech",
+      "security"
+    ],
+    "urls": [
+      "https://coindesk.com/tech/2026/12/09/anthropic-s-claude-can-no-longer-be-used-to-break-widely-used-encryption",
+      "https://theblock.co/news/markets/2026-12-08-anthropic-bans-claude-use-cryptography-451592"
+    ],
+    "reserved_at": "2026-12-09T09:12:25.087951+00:00"
+  },
   "posts": [
     {
       "id": 1,
