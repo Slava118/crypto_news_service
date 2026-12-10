@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-10",
+    "title": "Federal Reserve Raises Interest Rates by 25 Basis Points as Bitcoin Slips Below $50K",
+    "summary": "The Federal Reserve raised borrowing costs by 25 basis points at its final meeting, as inflation pressures remain above the central bank's target. Following the hawkish decision, Bitcoin gave back recent gains and slipped below $50,000.",
+    "score": 8,
+    "sentiment": 3,
+    "impact": "market_mover",
+    "topics": [
+      "macro",
+      "regulation"
+    ],
+    "urls": [
+      "https://decrypt.co/384918/fed-raises-interest-rates-25-basis-points-bitcoin-price",
+      "https://theblock.co/news/markets/2026-12-09-bitcoin-ether-walk-back-gains-fed-raises-rates-despite-trump-demands-cuts-452807"
+    ],
+    "reserved_at": "2026-12-10T14:59:34.344801+00:00"
+  },
   "posts": [
     {
       "id": 1,
