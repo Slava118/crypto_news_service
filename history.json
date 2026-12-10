@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-10",
+    "title": "EU Lawmakers Reach Political Agreement to Create Digital Euro and Protect Physical Cash",
+    "summary": "European Union lawmakers and member states struck a political agreement to build an official digital euro and establish a legal framework for central bank digital currency holding limits and payment processing fees, alongside rules to ensure physical cash remains widely accepted.",
+    "score": 8,
+    "sentiment": 4,
+    "impact": "long_game",
+    "topics": [
+      "adoption",
+      "regulation"
+    ],
+    "urls": [
+      "https://coindesk.com/policy/2026/12/10/eu-announces-digital-euro-deal-laying-groundwork-for-future-offline-payments",
+      "https://theblock.co/news/regulation/2026-12-10-eu-digital-euro-deal-453187"
+    ],
+    "reserved_at": "2026-12-10T15:00:37.612285+00:00"
+  },
   "posts": [
     {
       "id": 1,
