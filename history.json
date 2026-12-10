@@ -1,24 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2026-12-10",
-    "title": "Google Researchers Model 21-Second Quantum Attack on Bitcoin Keys",
-    "summary": "Google researchers published a model showing that networked quantum computers could theoretically recover Bitcoin private keys in 21 seconds. Industry experts noted that the necessary hardware does not exist today and the attack has not been demonstrated on live keys.",
-    "score": 8,
-    "sentiment": 3,
-    "impact": "long_game",
-    "topics": [
-      "security",
-      "tech"
-    ],
-    "urls": [
-      "https://coindesk.com/tech/2026/12/09/google-researchers-model-21-second-quantum-computer-attack-on-bitcoin-keys-but-the-machines-don-t-exist",
-      "https://decrypt.co/384889/google-13-quantum-computers-crack-bitcoin-21-seconds"
-    ],
-    "reserved_at": "2026-12-10T00:32:09.401588+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4438,6 +4421,23 @@
       "urls": [
         "https://coindesk.com/tech/2026/12/09/anthropic-s-claude-can-no-longer-be-used-to-break-widely-used-encryption",
         "https://theblock.co/news/markets/2026-12-08-anthropic-bans-claude-use-cryptography-451592"
+      ]
+    },
+    {
+      "id": 568,
+      "day": "2026-12-10",
+      "title": "Google Researchers Model 21-Second Quantum Attack on Bitcoin Keys",
+      "summary": "Google researchers published a model showing that networked quantum computers could theoretically recover Bitcoin private keys in 21 seconds. Industry experts noted that the necessary hardware does not exist today and the attack has not been demonstrated on live keys.",
+      "score": 8,
+      "sentiment": 3,
+      "impact": "long_game",
+      "topics": [
+        "security",
+        "tech"
+      ],
+      "urls": [
+        "https://coindesk.com/tech/2026/12/09/google-researchers-model-21-second-quantum-computer-attack-on-bitcoin-keys-but-the-machines-don-t-exist",
+        "https://decrypt.co/384889/google-13-quantum-computers-crack-bitcoin-21-seconds"
       ]
     }
   ]
