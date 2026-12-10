@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-10",
+    "title": "Crypto Firms Pledge Post-Quantum Roadmaps in Joint Blockchain Association Letter",
+    "summary": "Eighty-three crypto firms, including Coinbase and Ripple, signed a joint letter organized by the Blockchain Association committing to establish and publish post-quantum security roadmaps to protect the digital asset ecosystem from future threats.",
+    "score": 8,
+    "sentiment": 4,
+    "impact": "long_game",
+    "topics": [
+      "security",
+      "tech"
+    ],
+    "urls": [
+      "https://decrypt.co/384906/coinbase-ripple-and-a16z-among-83-crypto-firms-pledging-post-quantum-roadmaps",
+      "https://theblock.co/news/regulation/2026-12-09-coinbase-ripple-81-crypto-firms-commit-post-quantum-security-joint-letter-452800"
+    ],
+    "reserved_at": "2026-12-10T00:33:11.666207+00:00"
+  },
   "posts": [
     {
       "id": 1,
