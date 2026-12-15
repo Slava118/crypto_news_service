@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-15",
+    "title": "Vitalik Buterin Proposes 160-Bit Security Target to Make Ethereum AI-Proof",
+    "summary": "Ethereum co-founder Vitalik Buterin has proposed upgrading the network to a 160-bit security target to protect against potential advances in artificial intelligence that could break existing cryptographic standards. Buterin noted that upgrading beyond a 160-bit width would require the network to change its address format.",
+    "score": 9,
+    "sentiment": 4,
+    "impact": "long_game",
+    "topics": [
+      "tech",
+      "regulation"
+    ],
+    "urls": [
+      "https://cointelegraph.com/news/rip-that-bandaid-off-vitalik-buterin-pitches-160-bit-ethereum-security",
+      "https://theblock.co/news/web3/2026-12-15-vitalik-buterin-proposes-160-bit-security-ethereum-455403"
+    ],
+    "reserved_at": "2026-12-15T08:12:59.937502+00:00"
+  },
   "posts": [
     {
       "id": 1,
