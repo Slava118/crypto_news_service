@@ -1,24 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2026-12-15",
-    "title": "OCC Opens Stablecoin Application Window and Urges Issuers to Act Ahead of GENIUS Act",
-    "summary": "The U.S. Office of the Comptroller of the Currency has opened its application window for stablecoin issuers seeking federal charters and waivers, urging rapid action ahead of the January compliance deadline for the GENIUS Act.",
-    "score": 8,
-    "sentiment": 3,
-    "impact": "long_game",
-    "topics": [
-      "regulation",
-      "stablecoins"
-    ],
-    "urls": [
-      "https://coindesk.com/policy/2026/12/14/u-s-application-window-opens-for-stablecoin-issuers-and-occ-urges-rapid-action",
-      "https://theblock.co/news/regulation/2026-12-14-occ-opens-stablecoin-license-window-ahead-genius-act-holiday-crunch-issuers-455353"
-    ],
-    "reserved_at": "2026-12-15T08:14:02.637056+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4523,6 +4506,23 @@
       "urls": [
         "https://cointelegraph.com/news/rip-that-bandaid-off-vitalik-buterin-pitches-160-bit-ethereum-security",
         "https://theblock.co/news/web3/2026-12-15-vitalik-buterin-proposes-160-bit-security-ethereum-455403"
+      ]
+    },
+    {
+      "id": 573,
+      "day": "2026-12-15",
+      "title": "OCC Opens Stablecoin Application Window and Urges Issuers to Act Ahead of GENIUS Act",
+      "summary": "The U.S. Office of the Comptroller of the Currency has opened its application window for stablecoin issuers seeking federal charters and waivers, urging rapid action ahead of the January compliance deadline for the GENIUS Act.",
+      "score": 8,
+      "sentiment": 3,
+      "impact": "long_game",
+      "topics": [
+        "regulation",
+        "stablecoins"
+      ],
+      "urls": [
+        "https://coindesk.com/policy/2026/12/14/u-s-application-window-opens-for-stablecoin-issuers-and-occ-urges-rapid-action",
+        "https://theblock.co/news/regulation/2026-12-14-occ-opens-stablecoin-license-window-ahead-genius-act-holiday-crunch-issuers-455353"
       ]
     }
   ]
