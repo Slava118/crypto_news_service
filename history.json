@@ -1,24 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2026-12-17",
-    "title": "Ark Invest Buys Coinbase and Circle Shares at One-Year Lows",
-    "summary": "Cathie Wood-led Ark Invest purchased shares of Coinbase and Circle through its ARKK innovation fund as both crypto-linked assets hit fresh one-year lows.",
-    "score": 8,
-    "sentiment": 4,
-    "impact": "long_game",
-    "topics": [
-      "corporate",
-      "adoption"
-    ],
-    "urls": [
-      "https://decrypt.co/385253/cathie-wood-buys-dip-again-ark-16m-coinbase-circle",
-      "https://theblock.co/news/business/2026-12-16-ark-buys-coinbase-circle-fresh-52-week-lows-455746"
-    ],
-    "reserved_at": "2026-12-16T22:52:42.147912+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4557,6 +4540,23 @@
       "urls": [
         "https://decrypt.co/385258/chinese-researcher-uses-openai-attack-bitcoin-cryptography",
         "https://theblock.co/news/ecosystems/2026-12-16-ai-generated-research-claims-new-theoretical-advance-in-breaking-cryptography-used-by-bitcoin-but-method-remains-impractical-455792"
+      ]
+    },
+    {
+      "id": 575,
+      "day": "2026-12-17",
+      "title": "Ark Invest Buys Coinbase and Circle Shares at One-Year Lows",
+      "summary": "Cathie Wood-led Ark Invest purchased shares of Coinbase and Circle through its ARKK innovation fund as both crypto-linked assets hit fresh one-year lows.",
+      "score": 8,
+      "sentiment": 4,
+      "impact": "long_game",
+      "topics": [
+        "corporate",
+        "adoption"
+      ],
+      "urls": [
+        "https://decrypt.co/385253/cathie-wood-buys-dip-again-ark-16m-coinbase-circle",
+        "https://theblock.co/news/business/2026-12-16-ark-buys-coinbase-circle-fresh-52-week-lows-455746"
       ]
     }
   ]
