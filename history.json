@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-17",
+    "title": "EU Targets Kyrgyzstan's Crypto Sector in New Russia Sanctions Package",
+    "summary": "The European Union has adopted its 22nd sanctions package against Russia, targeting crypto payment networks and cutting off Kyrgyzstan's entire crypto sector. Major crypto exchange KuCoin rejected allegations that it undermined EU sanctions and announced plans to challenge the decision, while advising affected users to withdraw funds.",
+    "score": 8,
+    "sentiment": 2,
+    "impact": "long_game",
+    "topics": [
+      "regulation",
+      "geopolitics"
+    ],
+    "urls": [
+      "https://coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package",
+      "https://cointelegraph.com/news/eu-22-russia-sanctions-package-crypto-firms"
+    ],
+    "reserved_at": "2026-12-17T17:02:17.156722+00:00"
+  },
   "posts": [
     {
       "id": 1,
