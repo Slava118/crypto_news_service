@@ -1,24 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2026-12-17",
-    "title": "EU Targets Kyrgyzstan's Crypto Sector in New Russia Sanctions Package",
-    "summary": "The European Union has adopted its 22nd sanctions package against Russia, targeting crypto payment networks and cutting off Kyrgyzstan's entire crypto sector. Major crypto exchange KuCoin rejected allegations that it undermined EU sanctions and announced plans to challenge the decision, while advising affected users to withdraw funds.",
-    "score": 8,
-    "sentiment": 2,
-    "impact": "long_game",
-    "topics": [
-      "regulation",
-      "geopolitics"
-    ],
-    "urls": [
-      "https://coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package",
-      "https://cointelegraph.com/news/eu-22-russia-sanctions-package-crypto-firms"
-    ],
-    "reserved_at": "2026-12-17T17:02:17.156722+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4608,6 +4591,23 @@
       "urls": [
         "https://coindesk.com/tokenization/2026/12/16/blackrock-expands-reach-of-ishares-etfs-with-coinbase-s-tokenized-funds-on-base",
         "https://theblock.co/news/markets/2026-12-16-coinbase-tokenized-blackrock-ishares-etfs-base-455714"
+      ]
+    },
+    {
+      "id": 578,
+      "day": "2026-12-17",
+      "title": "EU Targets Kyrgyzstan's Crypto Sector in New Russia Sanctions Package",
+      "summary": "The European Union has adopted its 22nd sanctions package against Russia, targeting crypto payment networks and cutting off Kyrgyzstan's entire crypto sector. Major crypto exchange KuCoin rejected allegations that it undermined EU sanctions and announced plans to challenge the decision, while advising affected users to withdraw funds.",
+      "score": 8,
+      "sentiment": 2,
+      "impact": "long_game",
+      "topics": [
+        "regulation",
+        "geopolitics"
+      ],
+      "urls": [
+        "https://coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package",
+        "https://cointelegraph.com/news/eu-22-russia-sanctions-package-crypto-firms"
       ]
     }
   ]
