@@ -1,24 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2026-12-17",
-    "title": "SEC Staff Clarifies Certain DeFi Lending Activities Do Not Require Registration",
-    "summary": "SEC staff issued a statement clarifying that certain decentralized finance lending pools fall outside traditional securities registration requirements. The guidance comes as decentralized protocols hold billions in total value locked, providing regulatory clarity for crypto market participants.",
-    "score": 8,
-    "sentiment": 4,
-    "impact": "long_game",
-    "topics": [
-      "regulation",
-      "security"
-    ],
-    "urls": [
-      "https://cointelegraph.com/news/sec-staff-says-certain-defi-lending-activities-dont-require-registration",
-      "https://theblock.co/news/regulation/2026-12-16-sec-clarifies-certain-lending-pools-fall-outside-securities-registration-requirements-455866"
-    ],
-    "reserved_at": "2026-12-17T02:57:49.153967+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4574,6 +4557,23 @@
       "urls": [
         "https://decrypt.co/385253/cathie-wood-buys-dip-again-ark-16m-coinbase-circle",
         "https://theblock.co/news/business/2026-12-16-ark-buys-coinbase-circle-fresh-52-week-lows-455746"
+      ]
+    },
+    {
+      "id": 576,
+      "day": "2026-12-17",
+      "title": "SEC Staff Clarifies Certain DeFi Lending Activities Do Not Require Registration",
+      "summary": "SEC staff issued a statement clarifying that certain decentralized finance lending pools fall outside traditional securities registration requirements. The guidance comes as decentralized protocols hold billions in total value locked, providing regulatory clarity for crypto market participants.",
+      "score": 8,
+      "sentiment": 4,
+      "impact": "long_game",
+      "topics": [
+        "regulation",
+        "security"
+      ],
+      "urls": [
+        "https://cointelegraph.com/news/sec-staff-says-certain-defi-lending-activities-dont-require-registration",
+        "https://theblock.co/news/regulation/2026-12-16-sec-clarifies-certain-lending-pools-fall-outside-securities-registration-requirements-455866"
       ]
     }
   ]
