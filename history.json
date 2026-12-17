@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-17",
+    "title": "Coinbase Launches Tokenized BlackRock iShares ETFs for Non-U.S. Investors on Base",
+    "summary": "Coinbase is rolling out blockchain-based tokens backed by 11 BlackRock iShares exchange-traded funds, including products tracking equities and treasuries. The offering gives eligible non-U.S. investors access to diversified assets through permissionless markets on Base.",
+    "score": 8,
+    "sentiment": 4,
+    "impact": "long_game",
+    "topics": [
+      "adoption",
+      "tokenizedstocks"
+    ],
+    "urls": [
+      "https://coindesk.com/tokenization/2026/12/16/blackrock-expands-reach-of-ishares-etfs-with-coinbase-s-tokenized-funds-on-base",
+      "https://theblock.co/news/markets/2026-12-16-coinbase-tokenized-blackrock-ishares-etfs-base-455714"
+    ],
+    "reserved_at": "2026-12-17T02:58:52.114548+00:00"
+  },
   "posts": [
     {
       "id": 1,
