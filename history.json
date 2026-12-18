@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-18",
+    "title": "Bitcoin Developers Publish Revised 'Waystone' Quantum Upgrade Proposal",
+    "summary": "Bitcoin developers have published a revised post-quantum upgrade proposal titled 'Waystone' following community pushback. The updated draft removes the controversial tripwire feature and expected disabling mechanism, prioritizing easier adoption of stronger cryptography.",
+    "score": 8,
+    "sentiment": 3,
+    "impact": "long_game",
+    "topics": [
+      "tech",
+      "security"
+    ],
+    "urls": [
+      "https://coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers",
+      "https://theblock.co/news/ecosystems/2026-12-17-bitcoin-developers-revise-post-quantum-upgrade-proposal-456053"
+    ],
+    "reserved_at": "2026-12-18T14:38:11.586729+00:00"
+  },
   "posts": [
     {
       "id": 1,
