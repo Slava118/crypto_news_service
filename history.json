@@ -1,24 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2026-12-19",
-    "title": "SEC Staff Issues No-Action Letter Permitting Bullish and Equiniti to Tokenize Shares",
-    "summary": "Securities and Exchange Commission staff have issued a no-action letter stating they will not recommend charges against Equiniti and Bullish as the firms seek to enable the conversion of traditional stock shares into blockchain-based digital tokens.",
-    "score": 8,
-    "sentiment": 3,
-    "impact": "long_game",
-    "topics": [
-      "regulation",
-      "tokenizedstocks"
-    ],
-    "urls": [
-      "https://cointelegraph.com/news/sec-staff-grants-relief-bullish-equiniti-stock-tokenization",
-      "https://theblock.co/news/regulation/2026-12-18-sec-staff-issues-no-action-letter-letting-equiniti-bullish-convert-shares-tokens-456203"
-    ],
-    "reserved_at": "2026-12-18T23:18:28.311986+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4659,6 +4642,23 @@
       "urls": [
         "https://coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers",
         "https://theblock.co/news/ecosystems/2026-12-17-bitcoin-developers-revise-post-quantum-upgrade-proposal-456053"
+      ]
+    },
+    {
+      "id": 581,
+      "day": "2026-12-19",
+      "title": "SEC Staff Issues No-Action Letter Permitting Bullish and Equiniti to Tokenize Shares",
+      "summary": "Securities and Exchange Commission staff have issued a no-action letter stating they will not recommend charges against Equiniti and Bullish as the firms seek to enable the conversion of traditional stock shares into blockchain-based digital tokens.",
+      "score": 8,
+      "sentiment": 3,
+      "impact": "long_game",
+      "topics": [
+        "regulation",
+        "tokenizedstocks"
+      ],
+      "urls": [
+        "https://cointelegraph.com/news/sec-staff-grants-relief-bullish-equiniti-stock-tokenization",
+        "https://theblock.co/news/regulation/2026-12-18-sec-staff-issues-no-action-letter-letting-equiniti-bullish-convert-shares-tokens-456203"
       ]
     }
   ]
