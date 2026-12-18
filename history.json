@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-18",
+    "title": "Block to Pay Nearly $1 Billion to Settle Cash App Anti-Money Laundering Violations",
+    "summary": "Block, the builder of Cash App, has agreed to pay nearly $1 billion to resolve allegations that it failed to maintain an effective anti-money laundering program. Prosecutors stated that the company willfully gutted its AML controls, allowing illicit funds, fraud, trafficking proceeds, and suspicious Bitcoin flows to move through Cash App for years despite knowing criminals were exploiting the platform.",
+    "score": 9,
+    "sentiment": 2,
+    "impact": "market_mover",
+    "topics": [
+      "regulation",
+      "corporate"
+    ],
+    "urls": [
+      "https://coindesk.com/policy/2026/12/17/cash-app-builder-block-to-pay-usd1-billion-to-settle-bank-secrecy-act-violations",
+      "https://decrypt.co/385348/jack-dorsey-block-pay-nearly-1-billion-cash-app-money-laundering-failures"
+    ],
+    "reserved_at": "2026-12-18T01:11:31.121208+00:00"
+  },
   "posts": [
     {
       "id": 1,
