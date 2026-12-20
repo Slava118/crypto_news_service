@@ -1,23 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2026-12-21",
-    "title": "U.S. Senate Confirms SEC and CFTC Nominees With Jurisdiction Over Crypto Rules",
-    "summary": "The U.S. Senate has confirmed new commissioners for both the Securities and Exchange Commission and the Commodity Futures Trading Commission, including one Democrat for each agency. The newly confirmed officials will soon take up policy oversight for the crypto sector, prediction markets, and related areas following the weekend vote.",
-    "score": 9,
-    "sentiment": 4,
-    "impact": "long_game",
-    "topics": [
-      "regulation"
-    ],
-    "urls": [
-      "https://coindesk.com/policy/2026/12/20/u-s-senate-confirms-sec-cftc-nominees-who-will-have-say-over-crypto-rules",
-      "https://theblock.co/news/regulation/2026-12-20-senate-confirms-sec-cftc-commissioners-crypto-prediction-markets-oversight-looms-451179"
-    ],
-    "reserved_at": "2026-12-20T23:00:59.326864+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4675,6 +4659,22 @@
       "urls": [
         "https://cointelegraph.com/news/sec-staff-grants-relief-bullish-equiniti-stock-tokenization",
         "https://theblock.co/news/regulation/2026-12-18-sec-staff-issues-no-action-letter-letting-equiniti-bullish-convert-shares-tokens-456203"
+      ]
+    },
+    {
+      "id": 582,
+      "day": "2026-12-21",
+      "title": "U.S. Senate Confirms SEC and CFTC Nominees With Jurisdiction Over Crypto Rules",
+      "summary": "The U.S. Senate has confirmed new commissioners for both the Securities and Exchange Commission and the Commodity Futures Trading Commission, including one Democrat for each agency. The newly confirmed officials will soon take up policy oversight for the crypto sector, prediction markets, and related areas following the weekend vote.",
+      "score": 9,
+      "sentiment": 4,
+      "impact": "long_game",
+      "topics": [
+        "regulation"
+      ],
+      "urls": [
+        "https://coindesk.com/policy/2026/12/20/u-s-senate-confirms-sec-cftc-nominees-who-will-have-say-over-crypto-rules",
+        "https://theblock.co/news/regulation/2026-12-20-senate-confirms-sec-cftc-commissioners-crypto-prediction-markets-oversight-looms-451179"
       ]
     }
   ]
