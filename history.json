@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-22",
+    "title": "U.S. DOJ Seizes 48 Domains Tied to Crypto-Linked Ponzi Scheme Operating as PO Wealth Sharing",
+    "summary": "The U.S. Department of Justice's Scam Center Strike Force has successfully seized 48 web domains linked to a multi-year cryptocurrency Ponzi scheme operating under the names PO Wealth Sharing and Vantapeak, which targeted victims in the United States.",
+    "score": 8,
+    "sentiment": 2,
+    "impact": "market_mover",
+    "topics": [
+      "regulation",
+      "security"
+    ],
+    "urls": [
+      "https://coindesk.com/policy/2026/12/22/u-s-seizes-48-domains-tied-to-crypto-linked-ponzi-scheme-po-wealth-sharing-vantapeak",
+      "https://theblock.co/news/regulation/2026-12-21-doj-shuts-down-48-websites-allegedly-tied-to-crypto-ponzi-style-scheme-456459"
+    ],
+    "reserved_at": "2026-12-22T09:47:08.714225+00:00"
+  },
   "posts": [
     {
       "id": 1,
