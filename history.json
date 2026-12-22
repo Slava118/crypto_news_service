@@ -1,24 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2026-12-22",
-    "title": "US Congress Passes Legislation Banning Prediction Market Wagers on War and Death",
-    "summary": "The U.S. Congress has passed the bipartisan DEATH BETS Act, which bans prediction market wagers on war, death, terrorism, and assassination. The legislation is now heading to President Donald Trump’s desk for final enactment, while gaming groups and market observers warn that the federal intervention could disrupt existing regulatory frameworks and spark jurisdictional conflicts over state and tribal authority.",
-    "score": 9,
-    "sentiment": 2,
-    "impact": "market_mover",
-    "topics": [
-      "regulation",
-      "geopolitics"
-    ],
-    "urls": [
-      "https://cointelegraph.com/news/us-congress-passes-bill-to-ban-prediction-market-bets-war-death",
-      "https://theblock.co/news/regulation/2026-12-21-house-passes-bill-banning-prediction-market-bets-war-death-trump-desk-456425"
-    ],
-    "reserved_at": "2026-12-22T02:31:36.708969+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4692,6 +4675,23 @@
       "urls": [
         "https://coindesk.com/policy/2026/12/20/u-s-senate-confirms-sec-cftc-nominees-who-will-have-say-over-crypto-rules",
         "https://theblock.co/news/regulation/2026-12-20-senate-confirms-sec-cftc-commissioners-crypto-prediction-markets-oversight-looms-451179"
+      ]
+    },
+    {
+      "id": 583,
+      "day": "2026-12-22",
+      "title": "US Congress Passes Legislation Banning Prediction Market Wagers on War and Death",
+      "summary": "The U.S. Congress has passed the bipartisan DEATH BETS Act, which bans prediction market wagers on war, death, terrorism, and assassination. The legislation is now heading to President Donald Trump’s desk for final enactment, while gaming groups and market observers warn that the federal intervention could disrupt existing regulatory frameworks and spark jurisdictional conflicts over state and tribal authority.",
+      "score": 9,
+      "sentiment": 2,
+      "impact": "market_mover",
+      "topics": [
+        "regulation",
+        "geopolitics"
+      ],
+      "urls": [
+        "https://cointelegraph.com/news/us-congress-passes-bill-to-ban-prediction-market-bets-war-death",
+        "https://theblock.co/news/regulation/2026-12-21-house-passes-bill-banning-prediction-market-bets-war-death-trump-desk-456425"
       ]
     }
   ]
