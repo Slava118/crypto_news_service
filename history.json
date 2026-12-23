@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-24",
+    "title": "Circle Commits $300 Million to Variational Partnership for Onchain Derivatives Platform",
+    "summary": "Stablecoin issuer Circle has entered a strategic partnership with derivatives platform Variational, committing $300 million including a $100 million Series B investment. The deal aims to develop an institutional trading platform supporting crypto-style trading of stocks, oil, and other assets.",
+    "score": 8,
+    "sentiment": 4,
+    "impact": "long_game",
+    "topics": [
+      "stablecoins",
+      "derivatives"
+    ],
+    "urls": [
+      "https://cointelegraph.com/news/circle-300-million-variational-arc-derivatives-deal",
+      "https://theblock.co/news/business/2026-12-22-circle-backs-variational-with-300-million-as-omni-moves-to-arc-456579"
+    ],
+    "reserved_at": "2026-12-23T23:39:03.535253+00:00"
+  },
   "posts": [
     {
       "id": 1,
