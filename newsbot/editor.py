@@ -11,7 +11,6 @@ from .feeds import Article, canonical_url
 from .http import HTTPStatusError, ServiceError, request_json
 
 MIN_SCORE = 8
-DAILY_LIMIT = 5
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 SENTIMENT_LABELS = {
     1: "🟥⬜⬜⬜⬜ STRONGLY NEGATIVE",
@@ -84,7 +83,8 @@ a press release repeated without independent verification, and publishers citing
 do not count as independent confirmation. Skip stories with conflicting or uncertain reports.
 For each source, put a literal excerpt of at least 20 characters from its title or description
 supporting the central fact in evidence.quote. Put the source's integer ID in evidence.article.
-Skip events already in history, including rewrites and routine updates. Return at most one story per event.
+Skip events already in history, including rewrites and routine updates. Return one story for every
+distinct event that meets the significance and sourcing requirements.
 Write an original English headline of up to 160 characters and a summary of up to 550 characters.
 Explain what happened and why it matters when both sources support that detail.
 Use only facts shared by both sources. Do not add links, predictions, advice, or unsupported details.
@@ -95,7 +95,7 @@ SCHEMA = {
     "required": ["stories"],
     "properties": {
         "stories": {
-            "type": "array", "maxItems": DAILY_LIMIT,
+            "type": "array",
             "items": {
                 "type": "object",
                 "required": ["score", "sentiment", "impact", "topics", "title", "summary", "evidence"],
@@ -265,7 +265,8 @@ def gemini(data, prompt, schema, key, model):
         "systemInstruction": {"parts": [{"text": prompt}]},
         "contents": [{"parts": [{"text": content}]}],
         "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": schema,
-                             "temperature": 0.2, "maxOutputTokens": 8192},
+                             "temperature": 0.2,
+                             "maxOutputTokens": 32768 if model == DEFAULT_MODEL else 8192},
     }
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     for delay in (2, 5, None):

@@ -86,7 +86,7 @@ def parse_feed(data, feed, now):
             # Use the original publisher URL in Telegram. Canonicalization is for matching.
             articles.append(Article(feed.publisher, title, description, link.strip(),
                                     published.astimezone(dt.UTC).isoformat()))
-    return sorted(articles, key=lambda article: article.published, reverse=True)[:12]
+    return sorted(articles, key=lambda article: article.published, reverse=True)
 
 
 def collect(now):

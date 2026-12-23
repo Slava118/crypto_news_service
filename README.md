@@ -2,7 +2,7 @@
 
 A Python service that publishes short English-language crypto briefs to Telegram. It covers major network upgrades and outages, material security incidents, stablecoins, regulation, and institutional developments.
 
-The [GitHub Actions publisher](https://github.com/Slava118/crypto_news_service/actions/workflows/news.yml) checks feeds at minute 57 of each hour. Each scheduled run can send up to two stories, with a cap of five per calendar day in `Europe/Moscow`. If Telegram's public preview is slow to show the first post, the bot waits briefly and can defer the second. GitHub can delay or skip scheduled runs.
+The [GitHub Actions publisher](https://github.com/Slava118/crypto_news_service/actions/workflows/news.yml) checks feeds at minute 57 of each hour. Scheduled runs publish stories that meet the significance and verification criteria. If Telegram's public preview is slow to show a post, the bot waits briefly and can defer the rest of the run. GitHub can delay or skip scheduled runs.
 
 ## Editorial rules
 
@@ -38,7 +38,7 @@ The module discovers venues from DefiLlama's public spot and perp rankings. It c
 
 Daily snapshots cover the top 20 venues in each market plus Hyperliquid, Lighter, Aster, edgeX, GRVT, GMX, Jupiter and dYdX. The snapshot keeps venue and sector volume, share, perp open interest, reported protocol and holder revenue, and token market cap, FDV and circulating supply where available. Revenue is recorded by protocol, and market estimates carry their quote timestamp. The live publisher keeps 14 snapshots in its current state file and retains prior daily commits on `publication-state`. [DefiLlama spot DEXs](https://defillama.com/dexs) · [DefiLlama perps](https://defillama.com/perps) · [CoinGecko market data](https://docs.coingecko.com/reference/coins-markets)
 
-The volume gate checks the venue totals against the sector chart. Posts report how the venue and its peers moved and credit independent corroboration when supplied. Volume alone cannot identify organic growth or quantify the effect of incentives. The same venue, market and direction have a 30-day repeat-publication window. Quantitative events share the existing editorial score threshold, run and daily caps, and Telegram reservation flow.
+The volume gate checks the venue totals against the sector chart. Posts report how the venue and its peers moved and credit independent corroboration when supplied. Volume alone cannot identify organic growth or quantify the effect of incentives. The same venue, market and direction have a 30-day repeat-publication window. Quantitative events share the editorial score threshold and Telegram reservation flow.
 
 ### Verify and enable
 
@@ -58,7 +58,7 @@ Actual unlocks, burns and buybacks require verified outcomes from this evidence 
 
 ## Blockchain Tokenomics Intelligence
 
-The chain scan uses completed UTC days and has its own opt-in setting, `CHAIN_INTELLIGENCE_ENABLED=true`. It shares the publisher's editorial cutoff, two-post run limit, five-post Moscow-day cap, deduplication and reservation-based Telegram delivery. The current state retains up to 65 chain snapshots, including source links and observation dates. The scan does not post a daily report.
+The chain scan uses completed UTC days and has its own opt-in setting, `CHAIN_INTELLIGENCE_ENABLED=true`. It shares the publisher's editorial cutoff, deduplication and reservation-based Telegram delivery. The current state retains up to 65 chain snapshots, including source links and observation dates. The scan posts when a structural event qualifies.
 
 - **SOL.** The daily snapshot uses Solana Observer for native-token REV, transaction fees, MEV tips, fee burns, supply, stake participation, and staking yield components. It allocates confirmed staking and voting issuance over UTC days from finalized epoch records. It shows the date of the latest complete yield or issuance measurement if the newest day is still incomplete. The finalized RPC provides circulating supply and inflation. A SIMD-0550 alert requires two mainnet RPCs to agree on the feature slot, its prerequisite, and the block timestamp. The alert describes the 15% to 30% taper change and the 1.5% floor. [Solana Observer methodology](https://solana-observer.com/methodology) · [Solana Foundation SIMD-0550](https://solana.com/upgrades/faster-sol-disinflation)
 - **ETH L1.** Midnight supply observations provide daily net growth. The snapshot keeps the reported rolling consensus issuance estimate, staking participation and rewards separate from transaction fees. The finalized burn ledger splits EIP-1559 execution base-fee burns from blob-fee burns. Priority fees are tracked separately where available. Relay bids and priority fees can overlap, so the scan leaves ETH-wide MEV and combined Ethereum REV unavailable until it has a comparable, non-overlapping data source. [ultrasound.money](https://ultrasound.money) · [ethwatch issuance and burn methodology, CC BY 4.0](https://ethwatch.org/methodology/issuance/) · [Ethereum consensus issuance](https://ethereum.org/roadmap/merge/issuance/)

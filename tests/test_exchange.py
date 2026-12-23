@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from newsbot.exchange import Thresholds, already_reported, evidence, market_events, parse_market, token_events
+from newsbot.exchange import Event, Thresholds, already_reported, evidence, market_events, parse_market, token_events
 from newsbot.exchange_publisher import exchange_stories, score_events
 from newsbot.http import ServiceError
 
@@ -112,6 +112,14 @@ class ExchangeTests(unittest.TestCase):
     def test_empty_batch_never_calls_gemini(self, gemini):
         self.assertEqual(score_events([], "placeholder", "test"), [])
         gemini.assert_not_called()
+
+    @patch("newsbot.exchange_publisher.gemini")
+    def test_all_structural_events_at_threshold_are_retained(self, gemini):
+        events = [Event(f"test:{i}", "2026-12-22", f"Event {i}", "Verified event", SOURCES, 3, ["onchain"])
+                  for i in range(7)]
+        gemini.return_value = {"stories": [{"id": i, "score": 8 if i < 6 else 7} for i in range(7)]}
+        scores = score_events(events, "placeholder", "test")
+        self.assertEqual([row["key"] for row in scores], [event.key for event in events[:6]])
 
     @patch("newsbot.exchange_publisher.persist")
     @patch("newsbot.exchange_publisher.snapshot_and_events")

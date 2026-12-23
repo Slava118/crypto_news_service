@@ -6,7 +6,7 @@ from dataclasses import replace
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from newsbot.__main__ import daily_count, publish, run
+from newsbot.__main__ import publish, run
 from newsbot.editor import Story, evaluate, validate
 from newsbot.feeds import Article, Feed, canonical_url, parse_feed
 from newsbot.history import load_state, parse_preview, publication_day, verify_channel_head
@@ -290,17 +290,6 @@ class PublisherTests(unittest.TestCase):
             with self.assertRaisesRegex(ServiceError, "Unresolved"):
                 run("some-path", dry_run=False)
 
-    @patch("newsbot.__main__.verify_channel_head")
-    @patch("newsbot.__main__.now", return_value=NOW)
-    @patch("newsbot.__main__.persist")
-    def test_daily_cap_prevents_send(self, save, clock, head):
-        self.state["posts"] = [dict(OLD, day=publication_day(NOW), id=i) for i in range(50, 55)]
-        telegram = Mock(chat=-10042)
-        self.assertEqual(daily_count(self.state, NOW), 5)
-        publish("some-path", self.state, STORY, telegram)
-        telegram.send.assert_not_called()
-        save.assert_not_called()
-
     @patch("newsbot.__main__.required", return_value="placeholder")
     @patch("newsbot.__main__.verify_channel_head")
     @patch("newsbot.__main__.collect", return_value=ARTICLES)
@@ -322,33 +311,32 @@ class PublisherTests(unittest.TestCase):
     @patch("newsbot.__main__.evaluate")
     @patch("newsbot.__main__.Telegram")
     @patch("newsbot.__main__.persist")
-    def test_automatic_run_sends_up_to_two_within_daily_cap(
+    def test_automatic_run_sends_all_eligible_stories_when_preview_is_current(
         self, save, telegram_class, editor, collect, head, clock, key
     ):
-        stories = [STORY, replace(STORY, title="Second story"), replace(STORY, title="Third story")]
+        stories = [replace(STORY, title=f"Eligible story {index}") for index in range(7)]
         editor.return_value = stories
         telegram = telegram_class.return_value
         telegram.chat = -10042
-        for already_sent, preview_current, expected in [(0, True, 2), (4, True, 1), (0, False, 1)]:
-            with self.subTest(already_sent=already_sent, preview_current=preview_current):
-                state = dict(self.state, posts=[
-                    dict(OLD, day=publication_day(NOW), id=index + 1)
-                    for index in range(already_sent)
-                ])
+        already_sent = 6
+        for preview_current, expected in [(True, len(stories)), (False, 1)]:
+            with self.subTest(preview_current=preview_current):
+                state = dict(self.state, posts=[dict(OLD, day=publication_day(NOW), id=index + 1)
+                                                for index in range(already_sent)])
                 telegram.send.reset_mock()
-                telegram.send.side_effect = [(51, NOW), (52, NOW)]
+                telegram.send.side_effect = [(index + 51, NOW) for index in range(len(stories))]
                 save.reset_mock()
                 head.reset_mock()
-                head.side_effect = [True, True, preview_current]
+                head.side_effect = [True, True] + [preview_current] * (len(stories) - 1)
                 with patch("newsbot.__main__.load_state", return_value=state):
                     run("some-path", dry_run=False)
                 self.assertEqual([call.args[0] for call in telegram.send.call_args_list],
                                  stories[:expected])
                 self.assertEqual(save.call_count, 2 * expected)
                 self.assertIsNone(state["pending"])
-                self.assertEqual(daily_count(state, NOW), already_sent + expected)
-                if expected == 2:
-                    self.assertEqual(head.call_args.kwargs, {"previous_send": 51})
+                self.assertEqual(len(state["posts"]), already_sent + expected)
+                previous_id = 51 + len(stories) - 2 if preview_current else 51
+                self.assertEqual(head.call_args.kwargs, {"previous_send": previous_id})
 
     @patch("newsbot.__main__.required", return_value="placeholder")
     @patch("newsbot.__main__.verify_channel_head")

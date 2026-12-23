@@ -3,15 +3,12 @@ import datetime as dt
 import logging
 import os
 
-from .editor import DAILY_LIMIT, DEFAULT_MODEL, duplicate_of, evaluate
+from .editor import DEFAULT_MODEL, duplicate_of, evaluate
 from .exchange_publisher import chain_snapshot_and_events, chain_stories, exchange_stories, snapshot_and_events
 from .feeds import canonical_url, collect
 from .history import import_history, load_state, persist, publication_day, verify_channel_head, write_state
 from .http import ServiceError
 from .telegram import Telegram
-
-
-POSTS_PER_RUN = 2
 
 
 def required(name):
@@ -25,20 +22,12 @@ def now():
     return dt.datetime.now(dt.UTC)
 
 
-def daily_count(state, timestamp):
-    day = publication_day(timestamp)
-    return sum(post["day"] == day for post in state["posts"])
-
-
 def publish(path, state, story, telegram, previous_send=None):
     if not verify_channel_head(state, telegram, previous_send=previous_send):
         logging.warning("Telegram preview is still catching up to message %d; deferring the next story",
                         previous_send)
         return
     timestamp = now()
-    if daily_count(state, timestamp) >= DAILY_LIMIT:
-        logging.info("Moscow daily publication cap reached")
-        return
     reservation = story.record(0, publication_day(timestamp))
     reservation["reserved_at"] = timestamp.isoformat()
     state["pending"] = reservation
@@ -63,9 +52,7 @@ def run(path, dry_run, reviewed_sources=None, exchange=False, chains=False):
     telegram.check()
     verify_channel_head(state, telegram)
     timestamp = now()
-    remaining = max(0, DAILY_LIMIT - daily_count(state, timestamp))
-    logging.info("Moscow day %s: %d of %d publication slots remain; %d posts in history",
-                 publication_day(timestamp), remaining, DAILY_LIMIT, len(state["posts"]))
+    logging.info("Loaded publication history with %d posts", len(state["posts"]))
     model = os.environ.get("GEMINI_MODEL") or DEFAULT_MODEL
     structural_stories = []
     if exchange and not reviewed_sources:
@@ -76,8 +63,6 @@ def run(path, dry_run, reviewed_sources=None, exchange=False, chains=False):
         structural_stories.extend(chain_stories(
             path, state, timestamp, dry_run, lambda: required("GEMINI_API_KEY"), model,
         ))
-    if not dry_run and not remaining:
-        return
     try:
         articles = collect(now())
     except ServiceError:
@@ -116,7 +101,7 @@ def run(path, dry_run, reviewed_sources=None, exchange=False, chains=False):
                 publish(path, state, stories[0], telegram)
             return
         previous_send = None
-        for story in stories[:min(remaining, POSTS_PER_RUN)]:
+        for story in stories:
             previous_send = publish(path, state, story, telegram, previous_send=previous_send)
             if previous_send is None:
                 break
