@@ -1,24 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2026-12-23",
-    "title": "Ethereum Developers Back PQ Orbit for Post-Quantum Consensus Upgrade",
-    "summary": "Ethereum developers have agreed to adopt the PQ Orbit proposal to introduce quantum-resistant validator signatures as the network prepares for post-quantum cryptography. The upgrade aims to secure consensus against future quantum computing threats, though reports indicate it could concentrate finalization power among larger validators and cause greater fluctuations in staking rewards.",
-    "score": 9,
-    "sentiment": 4,
-    "impact": "long_game",
-    "topics": [
-      "tech",
-      "security"
-    ],
-    "urls": [
-      "https://coindesk.com/tech/2026/12/23/ethereum-s-plan-to-survive-quantum-computers-favors-its-biggest-eth-stakers",
-      "https://cointelegraph.com/news/ethereum-devs-pq-orbit-post-quantum-consensus-upgrade"
-    ],
-    "reserved_at": "2026-12-23T18:35:49.809596+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4726,6 +4709,23 @@
       "urls": [
         "https://coindesk.com/policy/2026/12/22/u-s-seizes-48-domains-tied-to-crypto-linked-ponzi-scheme-po-wealth-sharing-vantapeak",
         "https://theblock.co/news/regulation/2026-12-21-doj-shuts-down-48-websites-allegedly-tied-to-crypto-ponzi-style-scheme-456459"
+      ]
+    },
+    {
+      "id": 585,
+      "day": "2026-12-23",
+      "title": "Ethereum Developers Back PQ Orbit for Post-Quantum Consensus Upgrade",
+      "summary": "Ethereum developers have agreed to adopt the PQ Orbit proposal to introduce quantum-resistant validator signatures as the network prepares for post-quantum cryptography. The upgrade aims to secure consensus against future quantum computing threats, though reports indicate it could concentrate finalization power among larger validators and cause greater fluctuations in staking rewards.",
+      "score": 9,
+      "sentiment": 4,
+      "impact": "long_game",
+      "topics": [
+        "tech",
+        "security"
+      ],
+      "urls": [
+        "https://coindesk.com/tech/2026/12/23/ethereum-s-plan-to-survive-quantum-computers-favors-its-biggest-eth-stakers",
+        "https://cointelegraph.com/news/ethereum-devs-pq-orbit-post-quantum-consensus-upgrade"
       ]
     }
   ]
