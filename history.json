@@ -1,24 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2026-12-24",
-    "title": "Zcash and Bitcoin Rise Following Anthropic Quantum Cryptography Research Notes",
-    "summary": "Zcash surged significantly and Bitcoin edged higher after Anthropic published post-quantum cryptography research notes highlighting privacy and security efforts. The AI firm's commentary focused on sophisticated cryptography standards, sparking renewed market interest and positive price movement across major tokens.",
-    "score": 9,
-    "sentiment": 4,
-    "impact": "market_mover",
-    "topics": [
-      "tech",
-      "onchain"
-    ],
-    "urls": [
-      "https://decrypt.co/385624/zcash-bitcoin-surge-as-anthropic-highlights-post-quantum-cryptography-efforts",
-      "https://theblock.co/news/ecosystems/2026-12-22-zcash-surges-25-bitcoin-edges-higher-after-anthropic-publishes-post-quantum-research-notes-456611"
-    ],
-    "reserved_at": "2026-12-23T23:38:02.884768+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4760,6 +4743,23 @@
       "urls": [
         "https://coindesk.com/policy/2026/12/22/cftc-sues-california-over-kalshi-legal-action-adding-to-slate-of-states-it-s-fighting",
         "https://theblock.co/news/regulation/2026-12-22-cftc-sues-california-rob-bonta-warns-kalshi-crackdown-could-spark-liquidity-crisis-456593"
+      ]
+    },
+    {
+      "id": 587,
+      "day": "2026-12-24",
+      "title": "Zcash and Bitcoin Rise Following Anthropic Quantum Cryptography Research Notes",
+      "summary": "Zcash surged significantly and Bitcoin edged higher after Anthropic published post-quantum cryptography research notes highlighting privacy and security efforts. The AI firm's commentary focused on sophisticated cryptography standards, sparking renewed market interest and positive price movement across major tokens.",
+      "score": 9,
+      "sentiment": 4,
+      "impact": "market_mover",
+      "topics": [
+        "tech",
+        "onchain"
+      ],
+      "urls": [
+        "https://decrypt.co/385624/zcash-bitcoin-surge-as-anthropic-highlights-post-quantum-cryptography-efforts",
+        "https://theblock.co/news/ecosystems/2026-12-22-zcash-surges-25-bitcoin-edges-higher-after-anthropic-publishes-post-quantum-research-notes-456611"
       ]
     }
   ],
