@@ -102,7 +102,7 @@ def distinct_sources(sources):
     return first != second and not first.endswith("." + second) and not second.endswith("." + first)
 
 
-def evidence(path, date):
+def evidence(path, date, kinds=EVIDENCE_TYPES):
     """Load operator-verified records, retaining source links with each observation."""
     if not path:
         return []
@@ -116,7 +116,7 @@ def evidence(path, date):
             day = dt.date.fromisoformat(row["date"])
             if not 0 <= (date - day).days <= 7:
                 continue
-            if (row["kind"] not in EVIDENCE_TYPES or not SLUG.fullmatch(row["venue"])
+            if (row["kind"] not in kinds or not SLUG.fullmatch(row["venue"])
                     or not SLUG.fullmatch(row["id"])):
                 raise ValueError
             sources = source_pair(row["sources"])

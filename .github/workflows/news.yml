@@ -13,6 +13,10 @@ on:
         description: Include exchange intelligence in the dry run.
         required: false
         type: boolean
+      chain_preview:
+        description: Include blockchain tokenomics in the dry run.
+        required: false
+        type: boolean
 
 concurrency:
   group: telegram-publication
@@ -38,6 +42,9 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.13'
+      - name: Install chain data reader
+        if: (github.event_name == 'schedule' && vars.CHAIN_INTELLIGENCE_ENABLED == 'true') || inputs.chain_preview
+        run: python -m pip install -r requirements-chain.txt
       - name: Test publishing safeguards
         run: python -m unittest discover -s tests -v
       - name: Configure history commit identity
@@ -54,20 +61,32 @@ jobs:
           EXCHANGE_INTELLIGENCE_ENABLED: ${{ vars.EXCHANGE_INTELLIGENCE_ENABLED }}
           EXCHANGE_THRESHOLDS: ${{ vars.EXCHANGE_THRESHOLDS || '{}' }}
           EXCHANGE_EVIDENCE_FILE: ${{ vars.EXCHANGE_EVIDENCE_FILE }}
+          CHAIN_INTELLIGENCE_ENABLED: ${{ vars.CHAIN_INTELLIGENCE_ENABLED }}
+          CHAIN_THRESHOLDS: ${{ vars.CHAIN_THRESHOLDS || '{}' }}
+          CHAIN_EVIDENCE_FILE: ${{ vars.CHAIN_EVIDENCE_FILE }}
           EVENT_NAME: ${{ github.event_name }}
           REVIEWED_SOURCES: ${{ inputs.reviewed_sources }}
           EXCHANGE_PREVIEW: ${{ inputs.exchange_preview }}
+          CHAIN_PREVIEW: ${{ inputs.chain_preview }}
         run: |
           if [[ "$EVENT_NAME" == schedule ]]; then
             args=(--publish)
             if [[ "$EXCHANGE_INTELLIGENCE_ENABLED" == true ]]; then
               args+=(--exchange-intelligence)
             fi
+            if [[ "$CHAIN_INTELLIGENCE_ENABLED" == true ]]; then
+              args+=(--chain-intelligence)
+            fi
             python -m newsbot "${args[@]}"
           elif [[ -n "$REVIEWED_SOURCES" ]]; then
             python -m newsbot --publish --reviewed-sources "$REVIEWED_SOURCES"
-          elif [[ "$EXCHANGE_PREVIEW" == true ]]; then
-            python -m newsbot --dry-run --exchange-intelligence
           else
-            python -m newsbot --dry-run
+            args=(--dry-run)
+            if [[ "$EXCHANGE_PREVIEW" == true ]]; then
+              args+=(--exchange-intelligence)
+            fi
+            if [[ "$CHAIN_PREVIEW" == true ]]; then
+              args+=(--chain-intelligence)
+            fi
+            python -m newsbot "${args[@]}"
           fi
