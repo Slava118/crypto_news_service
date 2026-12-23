@@ -126,10 +126,12 @@ class Story:
     score: int
     title: str
     summary: str
-    articles: tuple[Article, Article]
+    articles: tuple[Article, ...]
     sentiment: int
     impact: str
     topics: tuple[str, ...]
+    event_key: str = ""
+    event_date: str = ""
 
     def classification_lines(self):
         names = " / ".join(TOPIC_LABELS[topic] for topic in self.topics)
@@ -138,10 +140,13 @@ class Story:
                 f"{names}  {tags}")
 
     def record(self, message_id, day):
-        return {"id": message_id, "day": day, "title": self.title, "summary": self.summary,
-                "score": self.score, "sentiment": self.sentiment, "impact": self.impact,
-                "topics": list(self.topics),
-                "urls": [canonical_url(article.url) for article in self.articles]}
+        record = {"id": message_id, "day": day, "title": self.title, "summary": self.summary,
+                  "score": self.score, "sentiment": self.sentiment, "impact": self.impact,
+                  "topics": list(self.topics),
+                  "urls": [canonical_url(article.url) for article in self.articles]}
+        if self.event_key:
+            record.update(event_key=self.event_key, event_date=self.event_date)
+        return record
 
 
 def words(text):
@@ -175,6 +180,9 @@ def shared_terms(first, second, minimum):
 def duplicate_of(story, posts):
     urls = set(story["urls"])
     for post in posts:
+        if story.get("event_key") and post.get("event_key"):
+            # Structured events have a durable identity and may share a data dashboard.
+            continue
         if (urls.intersection(post["urls"])
                 or similarity(story["title"], post["title"]) >= 0.72
                 or (shared_terms(story["title"], post["title"], 4)
@@ -239,20 +247,24 @@ def validate(result, articles, posts):
 
 
 def evaluate(articles, posts, key, model=DEFAULT_MODEL):
-    if not re.fullmatch(r"gemini-[a-z0-9.]+-flash(?:-lite)?", model):
-        raise ServiceError("GEMINI_MODEL must name a Gemini Flash text model")
     data = {
         "articles": [dict(asdict(article), id=index) for index, article in enumerate(articles)],
         "history": [{"title": post["title"], "summary": post["summary"][:240], "day": post["day"]}
                     for post in posts],
     }
+    return validate(gemini(data, EDITOR_PROMPT, SCHEMA, key, model), articles, posts)
+
+
+def gemini(data, prompt, schema, key, model):
+    if not re.fullmatch(r"gemini-[a-z0-9.]+-flash(?:-lite)?", model):
+        raise ServiceError("GEMINI_MODEL must name a Gemini Flash text model")
     content = json.dumps(data, ensure_ascii=False)
     if len(content) > 850_000:
         raise ServiceError("Editorial input exceeds the configured Gemini context budget")
     payload = {
-        "systemInstruction": {"parts": [{"text": EDITOR_PROMPT}]},
+        "systemInstruction": {"parts": [{"text": prompt}]},
         "contents": [{"parts": [{"text": content}]}],
-        "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": SCHEMA,
+        "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": schema,
                              "temperature": 0.2, "maxOutputTokens": 8192},
     }
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -276,4 +288,4 @@ def evaluate(articles, posts, key, model=DEFAULT_MODEL):
     except (TypeError, KeyError, IndexError, ValueError, AttributeError):
         raise ServiceError("Gemini did not return a complete structured editorial response") from None
     logging.info("Gemini Flash responded successfully (%s)", model)
-    return validate(result, articles, posts)
+    return result

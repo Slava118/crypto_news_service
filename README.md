@@ -32,6 +32,30 @@ Posts use the channel's five-position sentiment bar and a separate impact label.
 4. In **Actions → Telegram news publisher → Run workflow**, leave **reviewed_sources** blank. The dry run checks Telegram bot permissions and evaluates live feeds. It logs candidates and links without sending messages or saving history.
 5. After checking the dry run, set the Actions repository variable `PUBLISH_ENABLED` to `true` to enable scheduled sends. To try a reviewed candidate immediately, run the workflow with its two source URLs separated by a space in **reviewed_sources**. The story will be sent only if exactly that pair still qualifies. Set `PUBLISH_ENABLED` to `false` to pause sends.
 
+## On-chain Exchange Intelligence
+
+The module discovers venues from DefiLlama's public spot and perp rankings. It compares each venue's share of reported sector volume over the trailing 30 completed UTC days with the preceding 30. A qualifying move changes share by at least 5 percentage points, or by at least 50% relative with a current share of at least 2%. The latest seven completed days must move at least 0.25 percentage points in the same direction versus the previous week. Material entrants and moves of at least two places into or within the top five can also qualify.
+
+Daily snapshots cover the top 20 venues in each market plus Hyperliquid, Lighter, Aster, edgeX, GRVT, GMX, Jupiter and dYdX. The snapshot keeps venue and sector volume, share, perp open interest, reported protocol and holder revenue, and token market cap, FDV and circulating supply where available. Revenue is recorded by protocol, and market estimates carry their quote timestamp. The live publisher keeps 14 snapshots in its current state file and retains prior daily commits on `publication-state`. [DefiLlama spot DEXs](https://defillama.com/dexs) · [DefiLlama perps](https://defillama.com/perps) · [CoinGecko market data](https://docs.coingecko.com/reference/coins-markets)
+
+The volume gate checks the venue totals against the sector chart. Posts report how the venue and its peers moved and credit independent corroboration when supplied. Volume alone cannot identify organic growth or quantify the effect of incentives. The same venue, market and direction have a 30-day repeat-publication window. Quantitative events share the existing editorial score threshold, run and daily caps, and Telegram reservation flow.
+
+### Verify and enable
+
+- Run `python -m newsbot --exchange-dry-run` to check public data and see prequalified events without Gemini or Telegram credentials. In GitHub Actions, select **exchange_preview** and leave **reviewed_sources** blank to test the combined publisher in dry-run mode.
+- Scheduled exchange checks are opt-in through the Actions variable `EXCHANGE_INTELLIGENCE_ENABLED=true`. The first enabled run each UTC day collects data. Later runs use that day's snapshot and can publish eligible stories that are still unsent.
+- Set `EXCHANGE_THRESHOLDS` to a JSON object to override any default. Supported keys and defaults are `points=5`, `relative=50`, `minimum_share=2`, `weekly_points=0.25`, `rank_change=2`, `rank_ceiling=5`, `rank_points=1`, `unlock_deviation=10` and `unlock_supply_share=0.25`. The two unlock thresholds are percentages.
+
+### Verified token and venue evidence
+
+Set `EXCHANGE_EVIDENCE_FILE` to the path of a reviewed JSON file in the checkout. The module checks it daily. Each entry supplies a stable `id`, a DefiLlama `venue` slug, `kind`, an observation `date` in YYYY-MM-DD, and `sources` as two `[label, URL]` pairs from independent domains. Review both sources before adding a record. Links alone cannot establish that two sources are independent.
+
+- For `unlock` records, provide `symbol`, `scheduled`, `actual` and `circulating_supply_before` in token units. Cite the published schedule and the observed release separately. A verified outcome is material if it differs from schedule by at least 10% or releases at least 0.25% of pre-event circulating supply. Optional `new_supply` and `buybacks` must cover the same verified period.
+- For `emissions`, `buybacks`, `burn`, `fee_distribution`, `governance`, `product` and `regulatory` events, provide a sourced `title` and `summary` stating the verified change and its relevance. Supply `new_supply` and `buybacks` together if both are known for the same period.
+- Use `incentives` records with `market` and `active: true` to document active programs. Use `volume` records with `market` and `direction` (`gains` or `loses`) to supply explicit independent corroboration of that market's share trend.
+
+Actual unlocks, burns and buybacks require verified outcomes from this evidence file. The public snapshot sources do not establish which scheduled tokens were released, how many were sold, or how much protocol revenue funded buybacks.
+
 ## Publication history and recovery
 
 The publisher pushes a reservation to GitHub before making a single Telegram send attempt. On success it records Telegram's message ID and timestamp-derived publication day. An unresolved reservation blocks later sends because Telegram might have accepted a timed-out request.

@@ -9,6 +9,10 @@ on:
         description: 'Optional. Two reviewed source URLs separated by a space. Leave blank for dry run.'
         required: false
         type: string
+      exchange_preview:
+        description: Include exchange intelligence in the dry run.
+        required: false
+        type: boolean
 
 concurrency:
   group: telegram-publication
@@ -47,13 +51,23 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          EXCHANGE_INTELLIGENCE_ENABLED: ${{ vars.EXCHANGE_INTELLIGENCE_ENABLED }}
+          EXCHANGE_THRESHOLDS: ${{ vars.EXCHANGE_THRESHOLDS || '{}' }}
+          EXCHANGE_EVIDENCE_FILE: ${{ vars.EXCHANGE_EVIDENCE_FILE }}
           EVENT_NAME: ${{ github.event_name }}
           REVIEWED_SOURCES: ${{ inputs.reviewed_sources }}
+          EXCHANGE_PREVIEW: ${{ inputs.exchange_preview }}
         run: |
           if [[ "$EVENT_NAME" == schedule ]]; then
-            python -m newsbot --publish
+            args=(--publish)
+            if [[ "$EXCHANGE_INTELLIGENCE_ENABLED" == true ]]; then
+              args+=(--exchange-intelligence)
+            fi
+            python -m newsbot "${args[@]}"
           elif [[ -n "$REVIEWED_SOURCES" ]]; then
             python -m newsbot --publish --reviewed-sources "$REVIEWED_SOURCES"
+          elif [[ "$EXCHANGE_PREVIEW" == true ]]; then
+            python -m newsbot --dry-run --exchange-intelligence
           else
             python -m newsbot --dry-run
           fi
