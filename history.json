@@ -1,24 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2026-12-23",
-    "title": "CFTC Sues California Over Kalshi Legal Action and Warns of Liquidity Crisis",
-    "summary": "The Commodity Futures Trading Commission has sued the state of California and Attorney General Rob Bonta over legal actions taken against prediction market Kalshi. The federal regulator is attempting to block the state's crackdown, warning that state-level enforcement of gambling rules against federally regulated prediction markets could trigger a broader liquidity crisis.",
-    "score": 9,
-    "sentiment": 3,
-    "impact": "long_game",
-    "topics": [
-      "regulation",
-      "corporate"
-    ],
-    "urls": [
-      "https://coindesk.com/policy/2026/12/22/cftc-sues-california-over-kalshi-legal-action-adding-to-slate-of-states-it-s-fighting",
-      "https://theblock.co/news/regulation/2026-12-22-cftc-sues-california-rob-bonta-warns-kalshi-crackdown-could-spark-liquidity-crisis-456593"
-    ],
-    "reserved_at": "2026-12-23T18:36:22.838119+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4743,6 +4726,23 @@
       "urls": [
         "https://coindesk.com/tech/2026/12/23/ethereum-s-plan-to-survive-quantum-computers-favors-its-biggest-eth-stakers",
         "https://cointelegraph.com/news/ethereum-devs-pq-orbit-post-quantum-consensus-upgrade"
+      ]
+    },
+    {
+      "id": 586,
+      "day": "2026-12-23",
+      "title": "CFTC Sues California Over Kalshi Legal Action and Warns of Liquidity Crisis",
+      "summary": "The Commodity Futures Trading Commission has sued the state of California and Attorney General Rob Bonta over legal actions taken against prediction market Kalshi. The federal regulator is attempting to block the state's crackdown, warning that state-level enforcement of gambling rules against federally regulated prediction markets could trigger a broader liquidity crisis.",
+      "score": 9,
+      "sentiment": 3,
+      "impact": "long_game",
+      "topics": [
+        "regulation",
+        "corporate"
+      ],
+      "urls": [
+        "https://coindesk.com/policy/2026/12/22/cftc-sues-california-over-kalshi-legal-action-adding-to-slate-of-states-it-s-fighting",
+        "https://theblock.co/news/regulation/2026-12-22-cftc-sues-california-rob-bonta-warns-kalshi-crackdown-could-spark-liquidity-crisis-456593"
       ]
     }
   ]
