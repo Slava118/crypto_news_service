@@ -17,6 +17,10 @@ on:
         description: Include blockchain tokenomics in the dry run.
         required: false
         type: boolean
+      capital_return_preview:
+        description: Include token buybacks and revenue allocation in the dry run.
+        required: false
+        type: boolean
 
 concurrency:
   group: telegram-publication
@@ -64,13 +68,16 @@ jobs:
           CHAIN_INTELLIGENCE_ENABLED: ${{ vars.CHAIN_INTELLIGENCE_ENABLED }}
           CHAIN_THRESHOLDS: ${{ vars.CHAIN_THRESHOLDS || '{}' }}
           CHAIN_EVIDENCE_FILE: ${{ vars.CHAIN_EVIDENCE_FILE }}
+          CAPITAL_RETURN_EVIDENCE_FILE: ${{ vars.CAPITAL_RETURN_EVIDENCE_FILE }}
+          CAPITAL_RETURN_MIN_POINTS: ${{ vars.CAPITAL_RETURN_MIN_POINTS || '5' }}
           EVENT_NAME: ${{ github.event_name }}
           REVIEWED_SOURCES: ${{ inputs.reviewed_sources }}
           EXCHANGE_PREVIEW: ${{ inputs.exchange_preview }}
           CHAIN_PREVIEW: ${{ inputs.chain_preview }}
+          CAPITAL_RETURN_PREVIEW: ${{ inputs.capital_return_preview }}
         run: |
           if [[ "$EVENT_NAME" == schedule ]]; then
-            args=(--publish)
+            args=(--publish --capital-returns)
             if [[ "$EXCHANGE_INTELLIGENCE_ENABLED" == true ]]; then
               args+=(--exchange-intelligence)
             fi
@@ -87,6 +94,9 @@ jobs:
             fi
             if [[ "$CHAIN_PREVIEW" == true ]]; then
               args+=(--chain-intelligence)
+            fi
+            if [[ "$CAPITAL_RETURN_PREVIEW" == true ]]; then
+              args+=(--capital-returns)
             fi
             python -m newsbot "${args[@]}"
           fi

@@ -10,6 +10,13 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from .http import ServiceError, fetch
 
+CAPITAL_RETURN_SIGNAL = re.compile(
+    r"\bbuy[ -]?backs?\b|\bbuy[ -]and[ -]burn\b|\brepurchases?\b|"
+    r"\b(?:fee|revenue|surplus)[ -](?:switch|allocation|distribution|sharing)\b|"
+    r"\b(?:redirect|allocate|distribute)s?\b.{0,65}\b(?:fees|revenue)\b|"
+    r"\b(?:fees|revenue)\b.{0,65}\b(?:redirected|allocated|distributed)\b", re.I,
+)
+
 
 @dataclass(frozen=True)
 class Feed:

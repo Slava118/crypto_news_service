@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass
 from decimal import Decimal
 from itertools import combinations
 
-from .feeds import Article, canonical_url
+from .feeds import CAPITAL_RETURN_SIGNAL, Article, canonical_url
 from .http import HTTPStatusError, ServiceError, request_json
 
 MIN_SCORE = 8
@@ -69,6 +69,8 @@ the shared central fact. A wallet transfer alone does not establish buying or se
 Score importance independently of direction: 8 for a significant verified event, 9 for broad or urgent
 impact, and 10 for an exceptional event. Skip rumors, predictions, routine price movements, minor
 token listings, sponsored coverage, and trading advice.
+Standalone token buybacks, buyback resumptions and changes to fee or revenue allocation require
+official decision and execution checks. Leave them to the dedicated capital return workflow.
 Set sentiment for the main affected crypto asset, protocol, or sector, using the documented development:
 1 strongly negative (exceptionally severe harm or market decline), 2 negative (clear adverse effect),
 3 neutral (mixed effects or no clear supported direction), 4 positive (clear beneficial effect),
@@ -208,6 +210,7 @@ def validate(result, articles, posts):
                     or any(topic not in TOPIC_LABELS for topic in topics)
                     or len(set(topics)) != len(topics)
                     or not 1 <= len(title) <= 160 or not 1 <= len(summary) <= 550
+                    or CAPITAL_RETURN_SIGNAL.search(f"{title} {summary}")
                     or re.search(r"https?://|t\.me/|@[\w_]{5,}", title + " " + summary, re.I)
                     or len(indexes) != 2
                     or any(type(index) is not int or not 0 <= index < len(articles)

@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 
-from .feeds import canonical_url
+from .feeds import CAPITAL_RETURN_SIGNAL, canonical_url
 from .http import ServiceError, fetch
 
 MARKETS = {"spot": "https://defillama.com/dexs", "perps": "https://defillama.com/perps"}
@@ -259,7 +259,7 @@ def token_events(records, tokens, thresholds):
     events = []
     for row in records:
         kind, venue = row["kind"], row["venue"]
-        if kind in {"incentives", "volume"}:
+        if kind in {"incentives", "volume", "buybacks", "fee_distribution"}:
             continue
         if kind == "unlock":
             scheduled, actual = number(row.get("scheduled")), number(row.get("actual"))
@@ -289,6 +289,8 @@ def token_events(records, tokens, thresholds):
             title, detail = row.get("title"), row.get("summary")
             if (not isinstance(title, str) or not 1 <= len(title) <= 160
                     or not isinstance(detail, str) or not 1 <= len(detail) <= 500):
+                continue
+            if CAPITAL_RETURN_SIGNAL.search(f"{title} {detail}"):
                 continue
             summary = f"{row['date']} UTC • {detail}"
             new_supply, buybacks = number(row.get("new_supply")), number(row.get("buybacks"))

@@ -12,6 +12,7 @@ from urllib.parse import quote
 
 from .chain import DAY, Series, chain_events, latest_snapshot, ratio
 from .exchange import Event, evidence, get_json, number, token_events
+from .feeds import CAPITAL_RETURN_SIGNAL
 from .http import ServiceError, fetch, request_json
 
 LLAMA = "https://api.llama.fi"
@@ -516,6 +517,8 @@ def reviewed_events(records, thresholds):
         if not isinstance(title, str) or not 1 <= len(title) <= 160:
             continue
         if not isinstance(summary, str) or not 1 <= len(summary) <= 500:
+            continue
+        if CAPITAL_RETURN_SIGNAL.search(f"{title} {summary}"):
             continue
         text = f"{row['id']} {title} {summary}".lower()
         if row["venue"] == "solana" and any(term in text for term in

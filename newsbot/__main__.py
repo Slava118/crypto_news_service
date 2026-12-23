@@ -4,7 +4,9 @@ import logging
 import os
 
 from .editor import DEFAULT_MODEL, duplicate_of, evaluate
-from .exchange_publisher import chain_snapshot_and_events, chain_stories, exchange_stories, snapshot_and_events
+from .exchange_publisher import (
+    capital_stories, chain_snapshot_and_events, chain_stories, exchange_stories, snapshot_and_events,
+)
 from .feeds import canonical_url, collect
 from .history import import_history, load_state, persist, publication_day, verify_channel_head, write_state
 from .http import ServiceError
@@ -44,7 +46,7 @@ def publish(path, state, story, telegram, previous_send=None):
     return message_id
 
 
-def run(path, dry_run, reviewed_sources=None, exchange=False, chains=False):
+def run(path, dry_run, reviewed_sources=None, exchange=False, chains=False, capital=False):
     state = load_state(path)
     if state["pending"] is not None:
         raise ServiceError("Unresolved publication reservation; reconcile Telegram before retrying")
@@ -63,13 +65,20 @@ def run(path, dry_run, reviewed_sources=None, exchange=False, chains=False):
         structural_stories.extend(chain_stories(
             path, state, timestamp, dry_run, lambda: required("GEMINI_API_KEY"), model,
         ))
+    rss_error = None
     try:
         articles = collect(now())
-    except ServiceError:
-        if not structural_stories:
-            raise
-        logging.warning("RSS news unavailable; evaluating structural stories only")
+    except ServiceError as exc:
+        rss_error = exc
         articles = []
+    if capital and not reviewed_sources:
+        structural_stories.extend(capital_stories(
+            path, state, timestamp, dry_run, lambda: required("GEMINI_API_KEY"), model, articles,
+        ))
+    if rss_error:
+        if not structural_stories:
+            raise rss_error
+        logging.warning("RSS news unavailable; evaluating structural stories only")
     if reviewed_sources:
         articles = [article for article in articles if canonical_url(article.url) in reviewed_sources]
         if len(articles) != 2:
@@ -121,6 +130,8 @@ def main():
                         help="include daily structural exchange events in the publisher")
     parser.add_argument("--chain-intelligence", action="store_true",
                         help="include daily structural blockchain events in the publisher")
+    parser.add_argument("--capital-returns", action="store_true",
+                        help="include verified token buybacks and allocation changes")
     parser.add_argument("--reviewed-sources", help="restrict a live run to two reviewed source URLs")
     parser.add_argument("--history", default=".publication/history.json")
     args = parser.parse_args()
@@ -148,7 +159,8 @@ def main():
             logging.info("Imported %d public Telegram posts", len(state["posts"]))
         else:
             run(args.history, dry_run=not args.publish, reviewed_sources=reviewed_sources,
-                exchange=args.exchange_intelligence, chains=args.chain_intelligence)
+                exchange=args.exchange_intelligence, chains=args.chain_intelligence,
+                capital=args.capital_returns)
         return 0
     except ServiceError as exc:
         logging.error("%s", exc)
