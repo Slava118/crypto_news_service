@@ -7645,10 +7645,14 @@
     "events": []
   },
   "capital_returns": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "snapshots": [
       {
         "checked_at": "2026-12-23T23:37:54.657692+00:00",
+        "candidate_urls": []
+      },
+      {
+        "checked_at": "2026-12-24T04:39:14.163683+00:00",
         "candidate_urls": []
       }
     ],
