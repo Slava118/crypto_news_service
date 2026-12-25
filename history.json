@@ -4781,7 +4781,7 @@
     }
   ],
   "exchange_intelligence": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "snapshots": [
       {
         "checked_at": "2026-12-23T23:37:54.657692+00:00",
@@ -7635,6 +7635,1435 @@
             "symbol": null,
             "protocol_revenue_usd": null,
             "holder_revenue_usd": null,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          }
+        }
+      },
+      {
+        "checked_at": "2026-12-25T04:26:36.687833+00:00",
+        "markets": {
+          "spot": {
+            "date": "2026-12-24",
+            "total": {
+              "day": 4841167409.78,
+              "week": 32565955647.460003,
+              "prior_week": 32589870299.29,
+              "month": 177605007778.78,
+              "prior_month": 221917994920.88
+            },
+            "venues": {
+              "uniswap": {
+                "name": "Uniswap",
+                "volume": {
+                  "day": 1312157231,
+                  "week": 8921075659,
+                  "prior_week": 9204096031,
+                  "month": 52125670130,
+                  "prior_month": 64274221268
+                },
+                "lifetime": 4107116516796,
+                "open_interest_usd": null,
+                "market_cap_usd": 2718970261.79575,
+                "share_pct": {
+                  "day": 27.10414906018772,
+                  "week": 27.39387032143122,
+                  "prior_week": 28.242199022192853,
+                  "month": 29.349211929275288,
+                  "prior_month": 28.963050648919015
+                }
+              },
+              "aero": {
+                "name": "Aero",
+                "volume": {
+                  "day": 915610284,
+                  "week": 5400633510,
+                  "prior_week": 5014976352,
+                  "month": 24721610515,
+                  "prior_month": 25743021422
+                },
+                "lifetime": 552773113108.96,
+                "open_interest_usd": null,
+                "market_cap_usd": 323681212.51022947,
+                "share_pct": {
+                  "day": 18.913006027230292,
+                  "week": 16.58367888375241,
+                  "prior_week": 15.388144555178716,
+                  "month": 13.91943325482836,
+                  "prior_month": 11.600240634464145
+                }
+              },
+              "pancakeswap": {
+                "name": "PancakeSwap",
+                "volume": {
+                  "day": 465390981,
+                  "week": 3130751244,
+                  "prior_week": 3470268395,
+                  "month": 18046424883,
+                  "prior_month": 25881773009
+                },
+                "lifetime": 2174288258531,
+                "open_interest_usd": null,
+                "market_cap_usd": 474348967.95384765,
+                "share_pct": {
+                  "day": 9.613197429608183,
+                  "week": 9.613570926312383,
+                  "prior_week": 10.648303792346184,
+                  "month": 10.16098876304104,
+                  "prior_month": 11.662764445140008
+                }
+              },
+              "metric": {
+                "name": "Metric",
+                "volume": {
+                  "day": 325016974,
+                  "week": 2232113610,
+                  "prior_week": 1631781504,
+                  "month": 8956703980,
+                  "prior_month": 9917819413
+                },
+                "lifetime": 42855580857.7,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 6.713607410960613,
+                  "week": 6.8541320702010315,
+                  "prior_week": 5.007020552749944,
+                  "month": 5.043046979371341,
+                  "prior_month": 4.469137086668425
+                }
+              },
+              "pump": {
+                "name": "Pump",
+                "volume": {
+                  "day": 170368188,
+                  "week": 867501579,
+                  "prior_week": 828533986,
+                  "month": 3950816330,
+                  "prior_month": 5632808009
+                },
+                "lifetime": 301465351350,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 3.519155062802138,
+                  "week": 2.6638296397350194,
+                  "prior_week": 2.542305257404017,
+                  "month": 2.2244960203605464,
+                  "prior_month": 2.5382385105850718
+                }
+              },
+              "manifest-trade": {
+                "name": "Manifest Trade",
+                "volume": {
+                  "day": 170834467,
+                  "week": 497269456,
+                  "prior_week": 208593656,
+                  "month": 1708904533,
+                  "prior_month": 3114242997
+                },
+                "lifetime": 45661476751,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 3.52878660330739,
+                  "week": 1.5269610429466538,
+                  "prior_week": 0.6400567234063046,
+                  "month": 0.9621938898978374,
+                  "prior_month": 1.4033305402341596
+                }
+              },
+              "orca": {
+                "name": "Orca",
+                "volume": {
+                  "day": 166172700,
+                  "week": 1101727930,
+                  "prior_week": 1015696487,
+                  "month": 5986209030,
+                  "prior_month": 6670243579
+                },
+                "lifetime": 518460353991,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 3.432492329521641,
+                  "week": 3.3830664818396934,
+                  "prior_week": 3.1166018080842988,
+                  "month": 3.3705181542269687,
+                  "prior_month": 3.0057245161115165
+                }
+              },
+              "raydium": {
+                "name": "Raydium",
+                "volume": {
+                  "day": 142979866,
+                  "week": 947067538,
+                  "prior_week": 905542462,
+                  "month": 4337326837,
+                  "prior_month": 4519459517
+                },
+                "lifetime": 738002603037,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 2.9534170975198215,
+                  "week": 2.9081521459170414,
+                  "prior_week": 2.7786009998932952,
+                  "month": 2.4421196740141795,
+                  "prior_month": 2.0365448591094717
+                }
+              },
+              "bisonfi": {
+                "name": "BisonFi",
+                "volume": {
+                  "day": null,
+                  "week": 695547046,
+                  "prior_week": 766458219,
+                  "month": 4090222385,
+                  "prior_month": 5338964400
+                },
+                "lifetime": 122472600209,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": null,
+                  "week": 2.135810333741118,
+                  "prior_week": 2.351829608283829,
+                  "month": 2.302988207457906,
+                  "prior_month": 2.4058276129898752
+                }
+              },
+              "deriverse": {
+                "name": "Deriverse",
+                "volume": {
+                  "day": 119737673,
+                  "week": 547266056,
+                  "prior_week": 245190052,
+                  "month": 1622389986,
+                  "prior_month": 1086325248
+                },
+                "lifetime": 6469692931,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 2.4733222973886235,
+                  "week": 1.680485172688873,
+                  "prior_week": 0.7523504995518245,
+                  "month": 0.9134821175880384,
+                  "prior_month": 0.48951652090552883
+                }
+              },
+              "hyperliquid": {
+                "name": "Hyperliquid",
+                "volume": {
+                  "day": 111168774,
+                  "week": 742016106,
+                  "prior_week": 778750291,
+                  "month": 5251601304,
+                  "prior_month": 5501653119
+                },
+                "lifetime": 182936684816,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 2.2963216222479677,
+                  "week": 2.278502476735621,
+                  "prior_week": 2.389547070449574,
+                  "month": 2.956899340665694,
+                  "prior_month": 2.479137899998373
+                }
+              },
+              "thorchain-dex": {
+                "name": "THORChain DEX",
+                "volume": {
+                  "day": 108269670,
+                  "week": 542444508,
+                  "prior_week": 914213057,
+                  "month": 4306787697,
+                  "prior_month": 4474888735
+                },
+                "lifetime": 137129750381,
+                "open_interest_usd": null,
+                "market_cap_usd": 157489408.57011062,
+                "share_pct": {
+                  "day": 2.2364372234117837,
+                  "week": 1.665679686701619,
+                  "prior_week": 2.805206184020674,
+                  "month": 2.4249246971484153,
+                  "prior_month": 2.016460511278242
+                }
+              },
+              "meteora": {
+                "name": "Meteora",
+                "volume": {
+                  "day": null,
+                  "week": 610872021,
+                  "prior_week": 784579124,
+                  "month": 3824261440,
+                  "prior_month": 4603530029.56
+                },
+                "lifetime": 406829726670.56,
+                "open_interest_usd": null,
+                "market_cap_usd": 94531709.71628824,
+                "share_pct": {
+                  "day": null,
+                  "week": 1.8757994625213623,
+                  "prior_week": 2.407432483758896,
+                  "month": 2.153239645564159,
+                  "prior_month": 2.0744284532677435
+                }
+              },
+              "fluid": {
+                "name": "Fluid",
+                "volume": {
+                  "day": 85909376,
+                  "week": 503480459,
+                  "prior_week": 769457911,
+                  "month": 2111168424,
+                  "prior_month": 5635613807
+                },
+                "lifetime": 248046744798,
+                "open_interest_usd": null,
+                "market_cap_usd": 95932645.5805607,
+                "share_pct": {
+                  "day": 1.7745590831345375,
+                  "week": 1.5460331164556789,
+                  "prior_week": 2.3610339775324705,
+                  "month": 1.1886874420960103,
+                  "prior_month": 2.539502850595444
+                }
+              },
+              "curve-finance": {
+                "name": "Curve Finance",
+                "volume": {
+                  "day": 66237300,
+                  "week": 394352133.02,
+                  "prior_week": 477723123.45,
+                  "month": 3852215254.15,
+                  "prior_month": 4814023697
+                },
+                "lifetime": 373488608688.15,
+                "open_interest_usd": null,
+                "market_cap_usd": 216232035.67891756,
+                "share_pct": {
+                  "day": 1.3682092436256004,
+                  "week": 1.2109337041695494,
+                  "prior_week": 1.465863837636714,
+                  "month": 2.168978961982995,
+                  "prior_month": 2.1692804581784073
+                }
+              },
+              "scorch": {
+                "name": "Scorch",
+                "volume": {
+                  "day": null,
+                  "week": 326098891,
+                  "prior_week": 278471035,
+                  "month": 1833341557,
+                  "prior_month": 2757211806
+                },
+                "lifetime": 20186212190,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": null,
+                  "week": 1.0013490607496858,
+                  "prior_week": 0.8544711361004304,
+                  "month": 1.032257806200803,
+                  "prior_month": 1.24244625001367
+                }
+              },
+              "sun": {
+                "name": "SUN",
+                "volume": {
+                  "day": 46644222,
+                  "week": 410853184,
+                  "prior_week": 398920095,
+                  "month": 2139867790,
+                  "prior_month": 2921280776
+                },
+                "lifetime": 164144757680,
+                "open_interest_usd": null,
+                "market_cap_usd": 251151372.31321755,
+                "share_pct": {
+                  "day": 0.9634912006093935,
+                  "week": 1.2616033395354842,
+                  "prior_week": 1.22406162202091,
+                  "month": 1.2048465393866379,
+                  "prior_month": 1.3163785014556926
+                }
+              },
+              "jupiter": {
+                "name": "Jupiter",
+                "volume": {
+                  "day": null,
+                  "week": 221514439,
+                  "prior_week": 241614355,
+                  "month": 1208777298,
+                  "prior_month": 2213930102
+                },
+                "lifetime": 42721404905.53,
+                "open_interest_usd": null,
+                "market_cap_usd": 675211214.6817242,
+                "share_pct": {
+                  "day": null,
+                  "week": 0.6802024832250766,
+                  "prior_week": 0.7413786946100972,
+                  "month": 0.680598657164904,
+                  "prior_month": 0.9976343300998769
+                }
+              },
+              "project-x": {
+                "name": "Project X",
+                "volume": {
+                  "day": 40597956,
+                  "week": 361200491,
+                  "prior_week": 352646028,
+                  "month": 2191701399,
+                  "prior_month": 2114812823
+                },
+                "lifetime": 50184563268,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 0.8385984735414246,
+                  "week": 1.1091352420612044,
+                  "prior_week": 1.0820725113707577,
+                  "month": 1.2340313071182791,
+                  "prior_month": 0.9529704086205313
+                }
+              },
+              "edgex": {
+                "name": "edgeX",
+                "volume": {
+                  "day": 13769666,
+                  "week": 69734494,
+                  "prior_week": 86780120,
+                  "month": 479560336,
+                  "prior_month": 669836584
+                },
+                "lifetime": 17826088173,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 0.2844286271154945,
+                  "week": 0.21413311113883732,
+                  "prior_week": 0.2662794273283456,
+                  "month": 0.2700150981087917,
+                  "prior_month": 0.30183968823204965
+                }
+              },
+              "aster": {
+                "name": "Aster",
+                "volume": {
+                  "day": 3817685,
+                  "week": 36829216,
+                  "prior_week": 23752046,
+                  "month": 228048465,
+                  "prior_month": 289751320
+                },
+                "lifetime": 26171926513,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 0.07885876849223625,
+                  "week": 0.11309115690843395,
+                  "prior_week": 0.07288168311770624,
+                  "month": 0.12840204668330693,
+                  "prior_month": 0.13056684299229743
+                }
+              },
+              "lighter": {
+                "name": "Lighter",
+                "volume": {
+                  "day": 3785970,
+                  "week": 27573988,
+                  "prior_week": 18848282,
+                  "month": 130991403,
+                  "prior_month": 193237334
+                },
+                "lifetime": 12805239627,
+                "open_interest_usd": null,
+                "market_cap_usd": 634167130.3502957,
+                "share_pct": {
+                  "day": 0.07820365791010826,
+                  "week": 0.08467120786658273,
+                  "prior_week": 0.05783478678161731,
+                  "month": 0.07375434096045273,
+                  "prior_month": 0.0870760093470088
+                }
+              },
+              "nado": {
+                "name": "Nado",
+                "volume": {
+                  "day": 2949797,
+                  "week": 4168780,
+                  "prior_week": 1252037,
+                  "month": 14512273,
+                  "prior_month": 16453307
+                },
+                "lifetime": 389384507,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 0.06093152230267636,
+                  "week": 0.01280103690224471,
+                  "prior_week": 0.003841798044919733,
+                  "month": 0.008171094487423517,
+                  "prior_month": 0.007414138274755982
+                }
+              },
+              "flashnet": {
+                "name": "Flashnet",
+                "volume": {
+                  "day": 1834898,
+                  "week": 10936121,
+                  "prior_week": 15962857,
+                  "month": 2635951970,
+                  "prior_month": 2926973588
+                },
+                "lifetime": 19149373868,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 0.03790197373247591,
+                  "week": 0.03358145272439738,
+                  "prior_week": 0.04898103875039897,
+                  "month": 1.4841653413755487,
+                  "prior_month": 1.3189437787789802
+                }
+              },
+              "gmx": {
+                "name": "GMX",
+                "volume": {
+                  "day": 1424820,
+                  "week": 11790333,
+                  "prior_week": 13429927,
+                  "month": 80828678,
+                  "prior_month": 61201059
+                },
+                "lifetime": 23406001092,
+                "open_interest_usd": null,
+                "market_cap_usd": 74123267.1279705,
+                "share_pct": {
+                  "day": 0.029431330904228097,
+                  "week": 0.03620447416816277,
+                  "prior_week": 0.04120889981048063,
+                  "month": 0.04551035976456138,
+                  "prior_month": 0.02757823177963549
+                }
+              },
+              "arcus": {
+                "name": "Arcus",
+                "volume": {
+                  "day": 566990,
+                  "week": 8945400,
+                  "prior_week": 12552632,
+                  "month": 47710684,
+                  "prior_month": 69816170
+                },
+                "lifetime": 518489141.67,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 0.011711844520282063,
+                  "week": 0.027468562866195822,
+                  "prior_week": 0.038516974399476114,
+                  "month": 0.026863366408804833,
+                  "prior_month": 0.03146034643332616
+                }
+              },
+              "sosovalue": {
+                "name": "SoSoValue",
+                "volume": {
+                  "day": null,
+                  "week": 3120853,
+                  "prior_week": 3534364,
+                  "month": 17638630,
+                  "prior_month": 18983494
+                },
+                "lifetime": 755478868,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": null,
+                  "week": 0.009583176473568072,
+                  "prior_week": 0.010844977189359969,
+                  "month": 0.009931381001356787,
+                  "prior_month": 0.008554283309367566
+                }
+              },
+              "pacifica": {
+                "name": "Pacifica",
+                "volume": {
+                  "day": 52444,
+                  "week": 373984,
+                  "prior_week": 349722,
+                  "month": 1604378,
+                  "prior_month": 1607625
+                },
+                "lifetime": 14210341,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 0.001083292428476115,
+                  "week": 0.0011483894532331007,
+                  "prior_week": 0.0010731003124232101,
+                  "month": 0.0009033405195411888,
+                  "prior_month": 0.0007244230016466954
+                }
+              },
+              "azverse": {
+                "name": "AZverse",
+                "volume": {
+                  "day": 273,
+                  "week": 3428,
+                  "prior_week": 2091.95,
+                  "month": 11021.15,
+                  "prior_month": 480618
+                },
+                "lifetime": 8177653.14,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 5.639135706162372e-06,
+                  "week": 1.0526330125575075e-05,
+                  "prior_week": 6.41901910252639e-06,
+                  "month": 6.205427503332365e-06,
+                  "prior_month": 0.00021657459557137483
+                }
+              },
+              "fermiswap": {
+                "name": "FermiSwap",
+                "volume": {
+                  "day": 0,
+                  "week": 68478825,
+                  "prior_week": 434753758,
+                  "month": 1471357656,
+                  "prior_month": 2157344622
+                },
+                "lifetime": 8373415072.3,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 0.0,
+                  "week": 0.21027733913695557,
+                  "prior_week": 1.3340149991620909,
+                  "month": 0.828443789058405,
+                  "prior_month": 0.9721359562432753
+                }
+              }
+            }
+          },
+          "perps": {
+            "date": "2026-12-24",
+            "total": {
+              "day": 18058760774,
+              "week": 130306425714,
+              "prior_week": 129248115397.37,
+              "month": 689780140996.0299,
+              "prior_month": 757430153526.25
+            },
+            "venues": {
+              "hyperliquid": {
+                "name": "Hyperliquid",
+                "volume": {
+                  "day": 6749293269,
+                  "week": 49411249477,
+                  "prior_week": 52394940040,
+                  "month": 287012340533,
+                  "prior_month": 305128906569
+                },
+                "lifetime": 6185909387383,
+                "open_interest_usd": 5509608507,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 37.37406654568046,
+                  "week": 37.91927313350542,
+                  "prior_week": 40.538262301862666,
+                  "month": 41.60924959633651,
+                  "prior_month": 40.28475829070954
+                }
+              },
+              "lighter": {
+                "name": "Lighter",
+                "volume": {
+                  "day": 2707882517,
+                  "week": 16664415326,
+                  "prior_week": 13047031114,
+                  "month": 73640991973,
+                  "prior_month": 87159988729
+                },
+                "lifetime": 2050498956444,
+                "open_interest_usd": 494731500,
+                "market_cap_usd": 634167130.3502957,
+                "share_pct": {
+                  "day": 14.994841289988507,
+                  "week": 12.788636657547112,
+                  "prior_week": 10.094561977857271,
+                  "month": 10.676009295753826,
+                  "prior_month": 11.507330190542689
+                }
+              },
+              "aster": {
+                "name": "Aster",
+                "volume": {
+                  "day": 1580775251,
+                  "week": 10144546536,
+                  "prior_week": 9365934953,
+                  "month": 54185299457,
+                  "prior_month": 55570614721
+                },
+                "lifetime": 1649019442722,
+                "open_interest_usd": 820048546,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 8.753509007527871,
+                  "week": 7.785146803324588,
+                  "prior_week": 7.246476998294849,
+                  "month": 7.855444979723165,
+                  "prior_month": 7.336731243440536
+                }
+              },
+              "variational": {
+                "name": "Variational",
+                "volume": {
+                  "day": 1546744246,
+                  "week": 14285843851,
+                  "prior_week": 14309028397,
+                  "month": 69446624703,
+                  "prior_month": 60712158082
+                },
+                "lifetime": 470418476930,
+                "open_interest_usd": 596772952,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 8.565063048107467,
+                  "week": 10.963268904601028,
+                  "prior_week": 11.070976433975273,
+                  "month": 10.067936227146282,
+                  "prior_month": 8.015545433377827
+                }
+              },
+              "ondo-finance": {
+                "name": "Ondo Finance",
+                "volume": {
+                  "day": 671183150,
+                  "week": 2737339935,
+                  "prior_week": 2258203642,
+                  "month": 10983295230,
+                  "prior_month": 10681889224
+                },
+                "lifetime": 40994063962,
+                "open_interest_usd": 127157081,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 3.7166622804280802,
+                  "week": 2.100694512953633,
+                  "prior_week": 1.7471849667263706,
+                  "month": 1.5922892784562226,
+                  "prior_month": 1.4102804297227918
+                }
+              },
+              "edgex": {
+                "name": "edgeX",
+                "volume": {
+                  "day": 574011998,
+                  "week": 4249418738,
+                  "prior_week": 2878986316,
+                  "month": 22636619469,
+                  "prior_month": 17722739469
+                },
+                "lifetime": 1162534755113,
+                "open_interest_usd": 167914343,
+                "market_cap_usd": 73942245.57746631,
+                "share_pct": {
+                  "day": 3.1785791128394068,
+                  "week": 3.26109684515999,
+                  "prior_week": 2.227488042783936,
+                  "month": 3.281715161632971,
+                  "prior_month": 2.3398513231208176
+                }
+              },
+              "azverse": {
+                "name": "AZverse",
+                "volume": {
+                  "day": 405157768,
+                  "week": 2824438762,
+                  "prior_week": 3081514269,
+                  "month": 12880787139,
+                  "prior_month": 18389692361
+                },
+                "lifetime": 58514542721,
+                "open_interest_usd": 55970420,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 2.2435524401171736,
+                  "week": 2.1675360570469127,
+                  "prior_week": 2.3841850687926582,
+                  "month": 1.8673757583685113,
+                  "prior_month": 2.4279060287454843
+                }
+              },
+              "grvt": {
+                "name": "Grvt",
+                "volume": {
+                  "day": 360209338,
+                  "week": 2357646023,
+                  "prior_week": 2805577351,
+                  "month": 12932151788,
+                  "prior_month": 15552125546
+                },
+                "lifetime": 471724783177,
+                "open_interest_usd": 273530146,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 1.9946514741953356,
+                  "week": 1.809309103585286,
+                  "prior_week": 2.1706911101754365,
+                  "month": 1.8748222831301302,
+                  "prior_month": 2.0532752061158885
+                }
+              },
+              "sosovalue": {
+                "name": "SoSoValue",
+                "volume": {
+                  "day": null,
+                  "week": 2074669446,
+                  "prior_week": 2462700736,
+                  "month": 9836943252,
+                  "prior_month": 7267270170
+                },
+                "lifetime": 38127425431,
+                "open_interest_usd": 47581993,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": null,
+                  "week": 1.5921466916401648,
+                  "prior_week": 1.9054055282960918,
+                  "month": 1.426098356179932,
+                  "prior_month": 0.9594640688869988
+                }
+              },
+              "qfex": {
+                "name": "QFEX",
+                "volume": {
+                  "day": 324305686,
+                  "week": 2204529088,
+                  "prior_week": 2048481592,
+                  "month": 10347027287,
+                  "prior_month": 13501130373
+                },
+                "lifetime": 68615562802,
+                "open_interest_usd": 154884972,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 1.7958357722248433,
+                  "week": 1.6918038200499481,
+                  "prior_week": 1.58492182706262,
+                  "month": 1.5000471414064025,
+                  "prior_month": 1.782491799427958
+                }
+              },
+              "apex-protocol": {
+                "name": "ApeX Protocol",
+                "volume": {
+                  "day": 322111871,
+                  "week": 2251705056,
+                  "prior_week": 2255172024,
+                  "month": 9860936223,
+                  "prior_month": 11731537609
+                },
+                "lifetime": 851567065325,
+                "open_interest_usd": 43970327,
+                "market_cap_usd": 20719830.95084538,
+                "share_pct": {
+                  "day": 1.7836875687713787,
+                  "week": 1.7280076893077414,
+                  "prior_week": 1.7448393866839234,
+                  "month": 1.4295767066823624,
+                  "prior_month": 1.5488606512934957
+                }
+              },
+              "popdex": {
+                "name": "PopDEX",
+                "volume": {
+                  "day": 300357110,
+                  "week": 1959989678,
+                  "prior_week": 1732295702,
+                  "month": 11696389025,
+                  "prior_month": 8432937751
+                },
+                "lifetime": 22291360270,
+                "open_interest_usd": 130820021,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 1.6632210468862154,
+                  "week": 1.5041389304176276,
+                  "prior_week": 1.3402870105100577,
+                  "month": 1.6956691458398074,
+                  "prior_month": 1.113361768308283
+                }
+              },
+              "antarctic": {
+                "name": "Antarctic",
+                "volume": {
+                  "day": 283655271,
+                  "week": 1893995120,
+                  "prior_week": 2023017113,
+                  "month": 12043612644,
+                  "prior_month": 16694448640
+                },
+                "lifetime": 94751103547,
+                "open_interest_usd": 250565262,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 1.5707349720717885,
+                  "week": 1.4534932637604463,
+                  "prior_week": 1.565219815221511,
+                  "month": 1.7460074490705464,
+                  "prior_month": 2.204090840888529
+                }
+              },
+              "upscale": {
+                "name": "Upscale",
+                "volume": {
+                  "day": 281545562,
+                  "week": 1413858251,
+                  "prior_week": 1289578000,
+                  "month": 6439214172,
+                  "prior_month": 5361699117
+                },
+                "lifetime": 46789953346,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 1.559052503787268,
+                  "week": 1.0850257331922937,
+                  "prior_week": 0.9977538133033705,
+                  "month": 0.9335168975293914,
+                  "prior_month": 0.7078803361654364
+                }
+              },
+              "pacifica": {
+                "name": "Pacifica",
+                "volume": {
+                  "day": 238385205,
+                  "week": 1422420994,
+                  "prior_week": 1463322442,
+                  "month": 7079538241,
+                  "prior_month": 10646662472
+                },
+                "lifetime": 170229269691,
+                "open_interest_usd": 33581029,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 1.320052953706623,
+                  "week": 1.0915969693789065,
+                  "prior_week": 1.1321808735864758,
+                  "month": 1.0263470662952512,
+                  "prior_month": 1.405629604582546
+                }
+              },
+              "nado": {
+                "name": "Nado",
+                "volume": {
+                  "day": 222122658,
+                  "week": 1638279010,
+                  "prior_week": 1735649474,
+                  "month": 10103362213,
+                  "prior_month": 11660255261
+                },
+                "lifetime": 121290041522,
+                "open_interest_usd": 24673427,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 1.2299994489090296,
+                  "week": 1.2572511301904161,
+                  "prior_week": 1.3428818429296168,
+                  "month": 1.4647221067296792,
+                  "prior_month": 1.5394495725731487
+                }
+              },
+              "jupiter": {
+                "name": "Jupiter",
+                "volume": {
+                  "day": 141806284,
+                  "week": 1135000268,
+                  "prior_week": 860542854,
+                  "month": 6433247798,
+                  "prior_month": 11095827692
+                },
+                "lifetime": 533464336266,
+                "open_interest_usd": 48583658,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 0.7852492525631372,
+                  "week": 0.8710240203281523,
+                  "prior_week": 0.6658068872836429,
+                  "month": 0.9326519300353454,
+                  "prior_month": 1.4649308111570258
+                }
+              },
+              "veranta": {
+                "name": "Veranta",
+                "volume": {
+                  "day": 143351382,
+                  "week": 2397417464,
+                  "prior_week": 2936647916,
+                  "month": 9722634122,
+                  "prior_month": 16290902738
+                },
+                "lifetime": 141865515073,
+                "open_interest_usd": 70484566,
+                "market_cap_usd": 21803159.746979773,
+                "share_pct": {
+                  "day": 0.7938051995593703,
+                  "week": 1.8398305769371002,
+                  "prior_week": 2.272101149770232,
+                  "month": 1.4095265352175397,
+                  "prior_month": 2.150812541876894
+                }
+              },
+              "gmx": {
+                "name": "GMX",
+                "volume": {
+                  "day": 125744575,
+                  "week": 911635301,
+                  "prior_week": 1816867355,
+                  "month": 9881836585,
+                  "prior_month": 17449976926
+                },
+                "lifetime": 555577432177,
+                "open_interest_usd": 117376057,
+                "market_cap_usd": 74123267.1279705,
+                "share_pct": {
+                  "day": 0.6963078838778354,
+                  "week": 0.6996088611937537,
+                  "prior_week": 1.4057205781408018,
+                  "month": 1.432606710122273,
+                  "prior_month": 2.3038397461153153
+                }
+              },
+              "arcus": {
+                "name": "Arcus",
+                "volume": {
+                  "day": 125136435,
+                  "week": 976978346,
+                  "prior_week": 1018039882,
+                  "month": 6080353839,
+                  "prior_month": 8948775924
+                },
+                "lifetime": 30533997324,
+                "open_interest_usd": 50890802,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 0.6929403216867709,
+                  "week": 0.7497545425306178,
+                  "prior_week": 0.7876632311968825,
+                  "month": 0.8814915764637816,
+                  "prior_month": 1.18146549650005
+                }
+              },
+              "sun": {
+                "name": "SUN",
+                "volume": {
+                  "day": null,
+                  "week": 426263968,
+                  "prior_week": 451908206,
+                  "month": 2236021848,
+                  "prior_month": 2691463486
+                },
+                "lifetime": 42881555173,
+                "open_interest_usd": 5895716,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": null,
+                  "week": 0.327124288510204,
+                  "prior_week": 0.3496439422815721,
+                  "month": 0.3241644279249944,
+                  "prior_month": 0.35534147584034925
+                }
+              },
+              "dydx": {
+                "name": "dYdX",
+                "volume": {
+                  "day": 26131136,
+                  "week": 120420442,
+                  "prior_week": 266977741,
+                  "month": 927512174,
+                  "prior_month": 1095924001
+                },
+                "lifetime": 1595525259281,
+                "open_interest_usd": 44664822,
+                "market_cap_usd": 46158061.07838392,
+                "share_pct": {
+                  "day": 0.14470060447127778,
+                  "week": 0.09241327995927229,
+                  "prior_week": 0.20656219255436245,
+                  "month": 0.13446489959259908,
+                  "prior_month": 0.14468977712306233
+                }
+              },
+              "pancakeswap": {
+                "name": "PancakeSwap",
+                "volume": {
+                  "day": 0,
+                  "week": 0,
+                  "prior_week": 0,
+                  "month": 0,
+                  "prior_month": 0
+                },
+                "lifetime": 60081246168,
+                "open_interest_usd": null,
+                "market_cap_usd": null,
+                "share_pct": {
+                  "day": 0.0,
+                  "week": 0.0,
+                  "prior_week": 0.0,
+                  "month": 0.0,
+                  "prior_month": 0.0
+                }
+              }
+            }
+          }
+        },
+        "tokens": {
+          "pump": {
+            "symbol": null,
+            "protocol_revenue_usd": 1015062,
+            "holder_revenue_usd": 464279,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "gmx": {
+            "symbol": "GMX",
+            "protocol_revenue_usd": 38361,
+            "holder_revenue_usd": 35693,
+            "market_cap_usd": 73955320,
+            "fdv_usd": 73955320,
+            "circulating_supply": 10754126.223850654,
+            "priced_at": "2026-12-25T04:25:50+00:00",
+            "source": "https://www.coingecko.com/en/coins/gmx"
+          },
+          "grvt": {
+            "symbol": "GRVT",
+            "protocol_revenue_usd": null,
+            "holder_revenue_usd": 103308,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "edgex": {
+            "symbol": "EDGE",
+            "protocol_revenue_usd": 49633,
+            "holder_revenue_usd": 0,
+            "market_cap_usd": 75043260,
+            "fdv_usd": 214409315,
+            "circulating_supply": 350000000.0,
+            "priced_at": "2026-12-25T04:25:50+00:00",
+            "source": "https://www.coingecko.com/en/coins/edgex"
+          },
+          "curve-finance": {
+            "symbol": null,
+            "protocol_revenue_usd": 10620.12,
+            "holder_revenue_usd": 9369,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "deriverse": {
+            "symbol": null,
+            "protocol_revenue_usd": null,
+            "holder_revenue_usd": null,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "aster": {
+            "symbol": "ASTER",
+            "protocol_revenue_usd": null,
+            "holder_revenue_usd": null,
+            "market_cap_usd": 1021636097,
+            "fdv_usd": 3120346443,
+            "circulating_supply": 2530177866.796113,
+            "priced_at": "2026-12-25T04:25:50+00:00",
+            "source": "https://www.coingecko.com/en/coins/aster-2"
+          },
+          "flashnet": {
+            "symbol": null,
+            "protocol_revenue_usd": null,
+            "holder_revenue_usd": null,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "scorch": {
+            "symbol": null,
+            "protocol_revenue_usd": null,
+            "holder_revenue_usd": null,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "fermiswap": {
+            "symbol": null,
+            "protocol_revenue_usd": null,
+            "holder_revenue_usd": null,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "sun": {
+            "symbol": null,
+            "protocol_revenue_usd": 2671,
+            "holder_revenue_usd": 697,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "pancakeswap": {
+            "symbol": null,
+            "protocol_revenue_usd": 132624,
+            "holder_revenue_usd": 92896.20999999999,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "metric": {
+            "symbol": null,
+            "protocol_revenue_usd": 8699,
+            "holder_revenue_usd": null,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "jupiter": {
+            "symbol": "JUP",
+            "protocol_revenue_usd": 44374.27,
+            "holder_revenue_usd": 0,
+            "market_cap_usd": 677090608,
+            "fdv_usd": 1365695706,
+            "circulating_supply": 3401817312.34,
+            "priced_at": "2026-12-25T04:25:50+00:00",
+            "source": "https://www.coingecko.com/en/coins/jupiter-exchange-solana"
+          },
+          "apex-protocol": {
+            "symbol": null,
+            "protocol_revenue_usd": 5601,
+            "holder_revenue_usd": 5601,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "variational": {
+            "symbol": null,
+            "protocol_revenue_usd": null,
+            "holder_revenue_usd": null,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "ondo-finance": {
+            "symbol": null,
+            "protocol_revenue_usd": 5599,
+            "holder_revenue_usd": 0,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "bisonfi": {
+            "symbol": null,
+            "protocol_revenue_usd": null,
+            "holder_revenue_usd": null,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "fluid": {
+            "symbol": null,
+            "protocol_revenue_usd": 6198,
+            "holder_revenue_usd": 0,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "nado": {
+            "symbol": null,
+            "protocol_revenue_usd": 16816,
+            "holder_revenue_usd": null,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "manifest-trade": {
+            "symbol": null,
+            "protocol_revenue_usd": 356,
+            "holder_revenue_usd": null,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "upscale": {
+            "symbol": null,
+            "protocol_revenue_usd": null,
+            "holder_revenue_usd": null,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "aero": {
+            "symbol": null,
+            "protocol_revenue_usd": null,
+            "holder_revenue_usd": null,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "sosovalue": {
+            "symbol": null,
+            "protocol_revenue_usd": 288,
+            "holder_revenue_usd": 0,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "qfex": {
+            "symbol": null,
+            "protocol_revenue_usd": null,
+            "holder_revenue_usd": null,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "project-x": {
+            "symbol": null,
+            "protocol_revenue_usd": 4731,
+            "holder_revenue_usd": null,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "arcus": {
+            "symbol": null,
+            "protocol_revenue_usd": 19923,
+            "holder_revenue_usd": null,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "veranta": {
+            "symbol": "AVNT",
+            "protocol_revenue_usd": 7842,
+            "holder_revenue_usd": 920,
+            "market_cap_usd": 21769824,
+            "fdv_usd": 54429256,
+            "circulating_supply": 399965488.86742926,
+            "priced_at": "2026-12-25T04:25:50+00:00",
+            "source": "https://www.coingecko.com/en/coins/avantis"
+          },
+          "lighter": {
+            "symbol": "LIT",
+            "protocol_revenue_usd": 154333,
+            "holder_revenue_usd": 119455,
+            "market_cap_usd": 637996137,
+            "fdv_usd": 2504815323,
+            "circulating_supply": 250100006.0,
+            "priced_at": "2026-12-25T04:25:50+00:00",
+            "source": "https://www.coingecko.com/en/coins/lighter"
+          },
+          "meteora": {
+            "symbol": null,
+            "protocol_revenue_usd": 15918,
+            "holder_revenue_usd": 0,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "dydx": {
+            "symbol": "DYDX",
+            "protocol_revenue_usd": 3979,
+            "holder_revenue_usd": 3770,
+            "market_cap_usd": 46475479,
+            "fdv_usd": 52641228,
+            "circulating_supply": 846094216.4305754,
+            "priced_at": "2026-12-25T04:25:50+00:00",
+            "source": "https://www.coingecko.com/en/coins/dydx-chain"
+          },
+          "popdex": {
+            "symbol": null,
+            "protocol_revenue_usd": 25006,
+            "holder_revenue_usd": 0,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "orca": {
+            "symbol": null,
+            "protocol_revenue_usd": 18881,
+            "holder_revenue_usd": 1743,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "azverse": {
+            "symbol": null,
+            "protocol_revenue_usd": 40557,
+            "holder_revenue_usd": null,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "raydium": {
+            "symbol": null,
+            "protocol_revenue_usd": 35534,
+            "holder_revenue_usd": 21743,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "hyperliquid": {
+            "symbol": "HYPE",
+            "protocol_revenue_usd": 2256513,
+            "holder_revenue_usd": 2256513,
+            "market_cap_usd": 16528024709,
+            "fdv_usd": 66646082158,
+            "circulating_supply": 235095559.28768885,
+            "priced_at": "2026-12-25T04:25:50+00:00",
+            "source": "https://www.coingecko.com/en/coins/hyperliquid"
+          },
+          "thorchain-dex": {
+            "symbol": "RUNE",
+            "protocol_revenue_usd": 33371,
+            "holder_revenue_usd": 1076,
+            "market_cap_usd": 157658470,
+            "fdv_usd": 169720805,
+            "circulating_supply": 328580567.0,
+            "priced_at": "2026-12-25T04:25:50+00:00",
+            "source": "https://www.coingecko.com/en/coins/thorchain"
+          },
+          "antarctic": {
+            "symbol": null,
+            "protocol_revenue_usd": 35686,
+            "holder_revenue_usd": null,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "pacifica": {
+            "symbol": null,
+            "protocol_revenue_usd": 94555,
+            "holder_revenue_usd": null,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "uniswap": {
+            "symbol": null,
+            "protocol_revenue_usd": 159785,
+            "holder_revenue_usd": 159785,
             "market_cap_usd": null,
             "fdv_usd": null,
             "circulating_supply": null
