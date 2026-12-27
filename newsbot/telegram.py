@@ -38,7 +38,8 @@ class Telegram:
         self.username = username.lower() or None
         logging.info("Telegram bot authentication, target channel and posting permissions verified")
 
-    def send(self, story):
+    @staticmethod
+    def message(story):
         links = " · ".join(
             f'<a href="{html.escape(article.url)}">{html.escape(article.publisher)}</a>'
             for article in story.articles
@@ -46,9 +47,20 @@ class Telegram:
         title = html.escape(story.title)
         summary = html.escape(story.summary)
         classification = "\n".join(html.escape(line) for line in story.classification_lines())
+        body = f"{classification}\n\n📌 <b>{title}</b>\n\n{summary}"
+        for heading, content in story.context:
+            body += f"\n\n<b>{html.escape(heading)}</b>\n{html.escape(content)}"
+        if story.price_sources:
+            links += "\nDefiLlama · " + " · ".join(
+                f'<a href="{html.escape(url)}">{html.escape(label)}</a>'
+                for label, url in story.price_sources
+            )
+        return f"{body}\n\nSources · {links}"
+
+    def send(self, story):
         result = self.call("sendMessage", chat_id=self.chat, parse_mode="HTML",
                            link_preview_options={"is_disabled": True},
-                           text=f"{classification}\n\n📌 <b>{title}</b>\n\n{summary}\n\nSources · {links}")
+                           text=self.message(story))
         if result["chat"]["id"] != self.chat:
             raise ServiceError("Telegram returned a message for an unexpected chat")
         return result["message_id"], dt.datetime.fromtimestamp(result["date"], dt.UTC)

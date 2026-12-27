@@ -66,6 +66,8 @@ class Event:
     sentiment: int
     topics: list[str]
     cooldown: int = 0
+    executed_at: str = ""
+    coin_id: str = ""
 
 
 def number(value):

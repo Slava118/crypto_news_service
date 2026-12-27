@@ -88,7 +88,7 @@ class CapitalReturnsTests(unittest.TestCase):
     def test_execution_is_a_unique_milestone_and_reports_observed_amount(self, official, verify):
         text = "The DAO approved the buyback using protocol revenue and executed the first purchase."
         official.return_value = (URL, text, f"{text} {PAYER} {BUYER} {ASSET} {PAYMENT}")
-        verify.return_value = (DAY, Decimal("20000"), Decimal("200"), "https://etherscan.io/tx/first")
+        verify.return_value = (NOW, Decimal("20000"), Decimal("200"), "https://etherscan.io/tx/first")
         row = dict(RECORD, stage="executed", disposition="burned", first_execution=True,
                    execution=PROOF, funding_symbol="USDC", budget_usd=None)
         event = verified_event(row, NOW, QUOTE_DATA, 5)
@@ -109,7 +109,7 @@ class CapitalReturnsTests(unittest.TestCase):
                    "logs": [transfer(PAYMENT, PAYER, PAYEE, 30), transfer(ASSET, MARKET, BUYER, 20),
                             transfer(ASSET, BUYER, ZERO, 20)]}
         rpc.side_effect = [receipt, block, {"number": "0x20"}, block]
-        self.assertEqual(evm_execution(PROOF, "new_buyback", "burned")[:3], (DAY, 30, 20))
+        self.assertEqual(evm_execution(PROOF, "new_buyback", "burned")[:3], (NOW, 30, 20))
         rpc.side_effect = [receipt, block, {"number": "0x20"}, block]
         with self.assertRaises(ValueError):
             evm_execution(PROOF, "new_buyback", "retained")

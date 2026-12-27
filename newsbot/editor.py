@@ -134,10 +134,15 @@ class Story:
     topics: tuple[str, ...]
     event_key: str = ""
     event_date: str = ""
+    context: tuple[tuple[str, str], ...] = ()
+    extra_tag: str = ""
+    price_sources: tuple[tuple[str, str], ...] = ()
 
     def classification_lines(self):
         names = " / ".join(TOPIC_LABELS[topic] for topic in self.topics)
         tags = " ".join(f"#{topic}" for topic in self.topics)
+        if self.extra_tag:
+            tags += f" #{self.extra_tag}"
         return (f"🎯 {SENTIMENT_LABELS[self.sentiment]}", IMPACT_LABELS[self.impact],
                 f"{names}  {tags}")
 

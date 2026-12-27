@@ -226,8 +226,8 @@ def evm_execution(proof, kind, disposition):
                 or (disposition == "retained" and out)):
             raise ValueError("claimed disposition differs from the purchase receipt")
         acquired = token_decimal(endpoint, asset, acquired_raw)
-    day = dt.datetime.fromtimestamp(int(block["timestamp"], 16), dt.UTC).date()
-    return day, amount, acquired, f"{explorer}/tx/{txid}"
+    settled = dt.datetime.fromtimestamp(int(block["timestamp"], 16), dt.UTC)
+    return settled, amount, acquired, f"{explorer}/tx/{txid}"
 
 
 def spark_treasury_burn(now):
@@ -255,14 +255,14 @@ def spark_treasury_burn(now):
         raise ValueError("SAEP-27 burn amount could not be verified")
     summary = (
         f"{timestamp:%Y-%m-%d %H:%M} UTC. Spark burned 203.81M previously repurchased SPK held by its "
-        "SubProxy, equal to 2.04% of the 10B genesis supply. The transaction retired treasury holdings. "
-        "No new buyback spending is attributed to the burn. SAEP-27 directs 30% of future repurchased "
-        "SPK to burns and 70% to stSPK staking rewards. The supply percentage uses genesis supply."
+        "SubProxy, equal to 2.04% of the 10B genesis supply. The burn required no fresh purchases.\n\n"
+        "Under SAEP-27, Spark will burn 30% of future repurchases and distribute 70% to stSPK stakers."
     )
     return Event("capital-return:SPK:saep-27:treasury_burn:executed", expected_day.isoformat(),
                  "Spark permanently burns 203.81M treasury SPK under SAEP-27", summary,
                  [["Official SAEP-27", SPARK_TOPIC], ["Sky executive proposal", SPARK_SPELL],
-                  ["Finalized Ethereum burn", f"{explorer}/tx/{SPARK_TX}"]], 3, ["onchain", "corporate"])
+                  ["Finalized Ethereum burn", f"{explorer}/tx/{SPARK_TX}"]], 3, ["onchain", "corporate"],
+                 executed_at=timestamp.isoformat(), coin_id=WATCH["SPK"][0])
 
 
 def sol_balance_change(meta, mint, owner):
@@ -318,8 +318,8 @@ def sol_execution(proof, kind, disposition):
                 raise ValueError("a confirmed token purchase and burn were not both observed")
         else:
             raise ValueError("unsupported Solana token disposition")
-    day = dt.datetime.fromtimestamp(transaction["blockTime"], dt.UTC).date()
-    return day, paid, acquired, f"https://explorer.solana.com/tx/{txid}"
+    settled = dt.datetime.fromtimestamp(transaction["blockTime"], dt.UTC)
+    return settled, paid, acquired, f"https://explorer.solana.com/tx/{txid}"
 
 
 def market_quotes(records, now):
@@ -343,7 +343,7 @@ def compact_amount(value):
     return f"{value:,.4f}".rstrip("0").rstrip(".")
 
 
-def format_event(record, day, token, kind, stage, sources, funding, spent, acquired, quotes):
+def format_event(record, day, token, kind, stage, sources, funding, spent, acquired, quotes, settled=None):
     instructions = {
         "new_buyback": "buyback launch", "resumed_buyback": "buyback resumption",
         "revenue_allocation": "revenue allocation change",
@@ -407,7 +407,8 @@ def format_event(record, day, token, kind, stage, sources, funding, spent, acqui
         terms.append("Same-period issuance and unlocks unverified.")
     status = "approved" if stage == "approved" else "first execution confirmed"
     return Event(f"capital-return:{token}:{record['program_id']}:{kind}:{stage}", day.isoformat(),
-                 f"{token} {instructions[kind]} {status}", " ".join(terms), sources, 3, ["onchain", "corporate"])
+                 f"{token} {instructions[kind]} {status}", " ".join(terms), sources, 3, ["onchain", "corporate"],
+                 executed_at=settled.isoformat() if settled else "", coin_id=coin or "")
 
 
 def verified_event(record, now, quotes, minimum_points):
@@ -436,7 +437,8 @@ def verified_event(record, now, quotes, minimum_points):
         if asset not in raw.casefold() or treasury not in raw.casefold():
             raise ValueError("official record does not identify the token and treasury")
         block, receipt = finalized_receipt(endpoint, txid)
-        if dt.datetime.fromtimestamp(int(block["timestamp"], 16), dt.UTC).date() != day:
+        settled = dt.datetime.fromtimestamp(int(block["timestamp"], 16), dt.UTC)
+        if settled.date() != day:
             raise ValueError("burn date differs from the official record")
         quantity = token_decimal(endpoint, asset, flow(transfer_rows(receipt), asset, treasury, ZERO))
         if not quantity or not supports_amount(quote, quantity, token):
@@ -444,10 +446,11 @@ def verified_event(record, now, quotes, minimum_points):
         return Event(f"capital-return:{token}:{record['program_id']}:treasury_burn:executed", day.isoformat(),
                      f"{token} confirms a one-time treasury burn",
                      f"{day} UTC. The treasury permanently burned {compact_amount(quantity)} {token} "
-                     "from previously acquired holdings. The receipt records the burn of those holdings. "
+                     "from previously acquired holdings. "
                      "Fresh buyback spending and issuance offsets are unverified.",
                      [["Official decision", url], ["Finalized burn", f"{explorer}/tx/{txid}"]],
-                     3, ["onchain", "corporate"])
+                     3, ["onchain", "corporate"], executed_at=settled.isoformat(),
+                     coin_id=record.get("coingecko_id") or WATCH.get(token, ("",))[0] or "")
     if kind == "resumed_buyback":
         paused = dt.date.fromisoformat(record["paused_since"])
         if paused >= day:
@@ -504,7 +507,7 @@ def verified_event(record, now, quotes, minimum_points):
         if supply_quote.casefold() not in supply_text.casefold():
             raise ValueError("supply quotation could not be located")
     sources = [["Official decision", official]]
-    spent, acquired = None, None
+    spent, acquired, settled = None, None, None
     if stage == "executed":
         proof = record["execution"]
         symbol = record["funding_symbol"]
@@ -534,13 +537,13 @@ def verified_event(record, now, quotes, minimum_points):
             raise ValueError("the official record does not identify the on-chain token and treasury accounts")
         verify = sol_execution if proof["chain"] == "solana" else evm_execution
         settled, spent, acquired, tx_url = verify(proof, kind, disposition)
-        if settled != day:
+        if settled.date() != day or settled > now:
             raise ValueError("on-chain execution date does not match the record")
         sources.append(["Finalized transaction", tx_url])
     if any(record.get(field) is not None for field in ("issuance", "unlocks")):
         sources.append(["Supply evidence", offset_link])
     return format_event(record, day, token, kind, stage, sources,
-                        funding, spent, acquired, quotes)
+                        funding, spent, acquired, quotes, settled)
 
 
 def scan_forum(token, url, now):
