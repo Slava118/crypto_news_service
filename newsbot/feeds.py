@@ -61,7 +61,7 @@ def plain(text):
     return " ".join(html.unescape(re.sub(r"<[^>]*>", " ", text)).split())
 
 
-def parse_feed(data, feed, now):
+def parse_feed(data, feed, now, lookback_hours=36):
     root = ET.fromstring(data)
     for node in root.iter():
         node.tag = node.tag.rsplit("}", 1)[-1]
@@ -89,17 +89,17 @@ def parse_feed(data, feed, now):
                 continue
         except (TypeError, ValueError, OverflowError):
             continue
-        if title and description and now - dt.timedelta(hours=36) <= published <= now:
+        if title and description and now - dt.timedelta(hours=lookback_hours) <= published <= now:
             # Use the original publisher URL in Telegram. Canonicalization is for matching.
             articles.append(Article(feed.publisher, title, description, link.strip(),
                                     published.astimezone(dt.UTC).isoformat()))
     return sorted(articles, key=lambda article: article.published, reverse=True)
 
 
-def collect(now):
+def collect(now, lookback_hours=36):
     def load(feed):
         try:
-            articles = parse_feed(fetch(feed.url), feed, now)
+            articles = parse_feed(fetch(feed.url), feed, now, lookback_hours=lookback_hours)
         except ServiceError as exc:
             logging.warning("Feed unavailable: %s (%s)", feed.publisher, exc)
             return []

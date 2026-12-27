@@ -192,7 +192,7 @@ def market_events(market, snapshot, thresholds, records=()):
         volume = venue["volume"]
         current, previous, week, prior_week = (volume[key] for key in
                                                 ("month", "prior_month", "week", "prior_week"))
-        if current is None or week is None:
+        if volume.get("day") is None or current is None or week is None:
             continue
         lifetime = venue["lifetime"]
         # A missing baseline alone is never evidence of a launch.

@@ -1,5 +1,6 @@
 """Adapt verified exchange events to the shared Telegram publisher."""
 
+import datetime as dt
 import logging
 import os
 from dataclasses import asdict
@@ -70,7 +71,7 @@ def snapshot_and_events(timestamp):
 
 def exchange_stories(path, state, timestamp, dry_run, key, model):
     return daily_stories(path, state, timestamp, dry_run, key, model, "exchange_intelligence", 14,
-                         lambda now, _: snapshot_and_events(now))
+                         lambda now, _: snapshot_and_events(now), required_markets={"spot", "perps"})
 
 
 def chain_snapshot_and_events(timestamp, history=()):
@@ -106,22 +107,53 @@ def capital_snapshot_and_events(timestamp, articles):
 
 
 def capital_stories(path, state, timestamp, dry_run, key, model, articles):
-    return daily_stories(path, state, timestamp, dry_run, key, model, "capital_returns", 14,
-                         lambda now, _: capital_snapshot_and_events(now, articles))
+    snapshot, found = capital_snapshot_and_events(timestamp, articles)
+    previous = state.get("capital_returns", {})
+    cutoff = (timestamp.date() - dt.timedelta(days=7)).isoformat()
+    pending = {url: day for url, day in previous.get("pending_candidates", {}).items() if day >= cutoff}
+    for url in snapshot["candidate_urls"]:
+        pending[url] = timestamp.date().isoformat()
+    for event in found:
+        for _, url in event.sources:
+            pending.pop(url, None)
+    if not dry_run and pending != previous.get("pending_candidates", {}):
+        state["capital_returns"] = {"pending_candidates": pending}
+        persist(path, state, "Update pending capital-return discoveries")
+    events = available_events(found, state["posts"])
+    if not events:
+        return []
+    try:
+        scores = score_events(events, key(), model)
+    except ServiceError as exc:
+        logging.warning("Capital return editorial verification deferred: %s", exc)
+        return []
+    stories = []
+    for result in scores:
+        event = Event(**{k: v for k, v in result.items() if k != "score"})
+        story = as_story(event, result["score"])
+        if not duplicate_of(story.record(0, ""), state["posts"]):
+            stories.append(story)
+    return stories
 
 
-def daily_stories(path, state, timestamp, dry_run, key, model, state_key, retention, collect):
+def daily_stories(path, state, timestamp, dry_run, key, model, state_key, retention, collect,
+                  required_markets=None):
     date = timestamp.date().isoformat()
     intelligence = state.get(state_key, {})
     label = state_key.replace("_", " ")
-    if intelligence.get("date") != date:
-        history = intelligence.get("snapshots", [])
+    history = intelligence.get("snapshots", [])
+    same_day = intelligence.get("date") == date
+    old_markets = set(history[-1].get("markets", {})) if same_day and history else set()
+    retry = same_day and required_markets and not required_markets <= old_markets
+    if not same_day or retry:
         snapshot, events = collect(timestamp, history)
-        intelligence = {"date": date, "snapshots": (history + [snapshot])[-retention:],
-                        "events": [asdict(event) for event in events]}
-        if not dry_run:
-            state[state_key] = intelligence
-            persist(path, state, f"Record {label} snapshot {date}")
+        if not retry or old_markets < set(snapshot["markets"]):
+            history = history[:-1] if retry else history
+            intelligence = {"date": date, "snapshots": (history + [snapshot])[-retention:],
+                            "events": [asdict(event) for event in events]}
+            if not dry_run:
+                state[state_key] = intelligence
+                persist(path, state, f"Record {label} snapshot {date}")
     # Older snapshots can contain a score list truncated to five events.
     scores = intelligence.get("ranked_events")
     if scores is None:

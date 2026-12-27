@@ -4,7 +4,8 @@ from decimal import Decimal
 from unittest.mock import patch
 
 from newsbot.capital_returns import (
-    TRANSFER, ZERO, evm_execution, official_record, sol_balance_change, supports_amount, verified_event,
+    SPARK_BURN, SPARK_TOKEN, SPARK_TREASURY, TRANSFER, ZERO, evm_execution, official_record,
+    sol_balance_change, spark_treasury_burn, supports_amount, verified_event,
 )
 from newsbot.exchange import already_reported, token_events, Thresholds
 
@@ -128,3 +129,20 @@ class CapitalReturnsTests(unittest.TestCase):
         generic = {"kind": "buybacks", "venue": "aave", "id": "test", "date": DAY.isoformat(),
                    "title": "AAVE buyback resumed", "summary": "Treasury bought some tokens."}
         self.assertEqual(token_events([generic], {}, Thresholds()), [])
+
+    @patch("newsbot.capital_returns.token_decimal", return_value=SPARK_BURN)
+    @patch("newsbot.capital_returns.finalized_receipt")
+    @patch("newsbot.capital_returns.public_record")
+    def test_spark_treasury_burn_is_one_verified_event(self, public, receipt, decimal):
+        time = dt.datetime(2026, 12, 25, 17, 16, 35, tzinfo=dt.UTC)
+        public.side_effect = [("", "Spark proxy spell"),
+                              (f"{SPARK_BURN} SPK from 10,000,000,000 supply. "
+                               "Split between burning (30%) and stSPK staking rewards (70%).",
+                               f"{SPARK_TOKEN} {SPARK_TREASURY}")]
+        log = dict(transfer(SPARK_TOKEN, SPARK_TREASURY, ZERO, int(SPARK_BURN * 10**18)),
+                   logIndex="0x369", removed=False)
+        receipt.return_value = ({"timestamp": hex(int(time.timestamp())), "number": hex(26708801)}, {"logs": [log]})
+        event = spark_treasury_burn(time + dt.timedelta(days=2))
+        self.assertIn("2.04% of the 10B genesis supply", event.summary)
+        self.assertIn("previously repurchased", event.summary)
+        self.assertTrue(already_reported(event, [{"event_key": event.key, "event_date": event.date}]))

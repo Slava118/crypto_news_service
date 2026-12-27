@@ -21,6 +21,10 @@ on:
         description: Include token buybacks and revenue allocation in the dry run.
         required: false
         type: boolean
+      verified_capital_event:
+        description: Optional. Publish only this capital event if it passes live verification and scoring.
+        required: false
+        type: string
 
 concurrency:
   group: telegram-publication
@@ -31,7 +35,7 @@ permissions:
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main' && (vars.PUBLISH_ENABLED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.reviewed_sources == ''))
+    if: github.ref == 'refs/heads/main' && (vars.PUBLISH_ENABLED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.reviewed_sources == '' && inputs.verified_capital_event == ''))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -42,7 +46,7 @@ jobs:
         with:
           ref: publication-state
           path: .publication
-          persist-credentials: ${{ vars.PUBLISH_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.reviewed_sources != '') }}
+          persist-credentials: ${{ vars.PUBLISH_ENABLED == 'true' && (github.event_name == 'schedule' || inputs.reviewed_sources != '' || inputs.verified_capital_event != '') }}
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.13'
@@ -75,6 +79,7 @@ jobs:
           EXCHANGE_PREVIEW: ${{ inputs.exchange_preview }}
           CHAIN_PREVIEW: ${{ inputs.chain_preview }}
           CAPITAL_RETURN_PREVIEW: ${{ inputs.capital_return_preview }}
+          VERIFIED_CAPITAL_EVENT: ${{ inputs.verified_capital_event }}
         run: |
           if [[ "$EVENT_NAME" == schedule ]]; then
             args=(--publish --capital-returns)
@@ -85,6 +90,9 @@ jobs:
               args+=(--chain-intelligence)
             fi
             python -m newsbot "${args[@]}"
+          elif [[ -n "$VERIFIED_CAPITAL_EVENT" ]]; then
+            test -z "$REVIEWED_SOURCES"
+            python -m newsbot --publish --capital-event "$VERIFIED_CAPITAL_EVENT"
           elif [[ -n "$REVIEWED_SOURCES" ]]; then
             python -m newsbot --publish --reviewed-sources "$REVIEWED_SOURCES"
           else

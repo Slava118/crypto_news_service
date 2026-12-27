@@ -16,6 +16,7 @@ from .feeds import CAPITAL_RETURN_SIGNAL as SIGNAL, Feed, canonical_url, parse_f
 from .http import ServiceError, fetch, request_json
 
 WATCH = {
+    "SPK": ("spark-2", "spark.fi", "skyeco.com", "sky.money"),
     "AAVE": ("aave", "aave.com"),
     "ENA": ("ethena", "ethena.fi", "ethenafoundation.com"),
     "SKY": ("sky", "sky.money", "skyeco.com", "makerdao.com"),
@@ -60,6 +61,14 @@ HASH = re.compile(r"0x[0-9a-f]{64}\Z")
 SOL_ACCOUNT = re.compile(r"[1-9A-HJ-NP-Za-km-z]{32,44}\Z")
 SOL_SIGNATURE = re.compile(r"[1-9A-HJ-NP-Za-km-z]{64,88}\Z")
 MARKET_API = "https://api.coingecko.com/api/v3/coins/markets"
+SPARK_TOPIC = "https://forum.skyeco.com/t/saep-27-update-subproxy-management-to-fund-stspk-staking-rewards-from-spk-buybacks/28563"
+SPARK_SPELL = ("https://vote.sky.money/executive/template-executive-vote-upgrade-dssexeclib-to-v010-"
+               "monthly-settlement-cycle-for-november-2026-treasury-management-function-execution-"
+               "stusds-beam-parameter-updates-safe-harbor-agreement-update-prime-agent-proxy-spells-december-17-2026")
+SPARK_TOKEN = "0xc20059e0317de91738d13af027dfc4a50781b066"
+SPARK_TREASURY = "0x3300f198988e4c9c63f75df86de36421f06af8c4"
+SPARK_TX = "0xe174e68143958af858c587ab69a22132a7066def95ccbec0685e95d41e7d745b"
+SPARK_BURN = Decimal("203814464.427426847666843817")
 
 
 class PublicText(HTMLParser):
@@ -175,9 +184,7 @@ def token_decimal(url, token, value):
     return Decimal(value) / Decimal(10) ** digits
 
 
-def evm_execution(proof, kind, disposition):
-    endpoint, explorer = EVM[proof["chain"]]
-    txid = hex_arg(proof["tx"], HASH)
+def finalized_receipt(endpoint, txid):
     receipt = rpc(endpoint, "eth_getTransactionReceipt", [txid])
     block = rpc(endpoint, "eth_getBlockByHash", [receipt["blockHash"], False])
     finalized = rpc(endpoint, "eth_getBlockByNumber", ["finalized", False])
@@ -190,6 +197,13 @@ def evm_execution(proof, kind, disposition):
     canonical = rpc(endpoint, "eth_getBlockByNumber", [receipt["blockNumber"], False])
     if canonical["hash"].lower() != receipt["blockHash"].lower():
         raise ValueError("receipt is outside the finalized chain")
+    return block, receipt
+
+
+def evm_execution(proof, kind, disposition):
+    endpoint, explorer = EVM[proof["chain"]]
+    txid = hex_arg(proof["tx"], HASH)
+    block, receipt = finalized_receipt(endpoint, txid)
     rows = list(transfer_rows(receipt))
     payment = hex_arg(proof["payment_token"])
     payer, payee = (hex_arg(proof[field]) for field in ("payer", "payee"))
@@ -213,6 +227,41 @@ def evm_execution(proof, kind, disposition):
         acquired = token_decimal(endpoint, asset, acquired_raw)
     day = dt.datetime.fromtimestamp(int(block["timestamp"], 16), dt.UTC).date()
     return day, amount, acquired, f"{explorer}/tx/{txid}"
+
+
+def spark_treasury_burn(now):
+    """Reconcile the known SAEP-27 discovery lead with official policy and Ethereum."""
+    expected_day = dt.date(2026, 12, 25)
+    if not 0 <= (now.date() - expected_day).days <= 7:
+        return None
+    _, spell = public_record(SPARK_SPELL)
+    text, raw = public_record(SPARK_TOPIC)
+    if (SPARK_TOKEN not in raw.lower() or SPARK_TREASURY not in raw.lower()
+            or "spark proxy spell" not in spell.lower()
+            or not supports_amount(text, SPARK_BURN, "SPK")
+            or not supports_amount(text, 10_000_000_000)
+            or not re.search(r"burning \(30%\).*?staking rewards \(70%\)", text, re.I)):
+        raise ValueError("SAEP-27 official terms could not be verified")
+    endpoint, explorer = EVM["ethereum"]
+    block, receipt = finalized_receipt(endpoint, SPARK_TX)
+    timestamp = dt.datetime.fromtimestamp(int(block["timestamp"], 16), dt.UTC)
+    if timestamp.date() != expected_day or timestamp > now or int(block["number"], 16) != 26708801:
+        raise ValueError("SAEP-27 receipt did not match the execution block")
+    matching = [row for row in receipt["logs"] if row.get("logIndex") == "0x369"
+                and row.get("removed") is False]
+    observed = flow(transfer_rows({"logs": matching}), SPARK_TOKEN, SPARK_TREASURY, ZERO)
+    if len(matching) != 1 or token_decimal(endpoint, SPARK_TOKEN, observed) != SPARK_BURN:
+        raise ValueError("SAEP-27 burn amount could not be verified")
+    summary = (
+        f"{timestamp:%Y-%m-%d %H:%M} UTC. Spark burned 203.81M previously repurchased SPK held by its "
+        "SubProxy, equal to 2.04% of the 10B genesis supply. The transaction retired treasury holdings. "
+        "No new buyback spending is attributed to the burn. SAEP-27 directs 30% of future repurchased "
+        "SPK to burns and 70% to stSPK staking rewards. The supply percentage uses genesis supply."
+    )
+    return Event("capital-return:SPK:saep-27:treasury_burn:executed", expected_day.isoformat(),
+                 "Spark permanently burns 203.81M treasury SPK under SAEP-27", summary,
+                 [["Official SAEP-27", SPARK_TOPIC], ["Sky executive proposal", SPARK_SPELL],
+                  ["Finalized Ethereum burn", f"{explorer}/tx/{SPARK_TX}"]], 3, ["onchain", "corporate"])
 
 
 def sol_balance_change(meta, mint, owner):
@@ -466,7 +515,8 @@ def verified_event(record, now, quotes, minimum_points):
 def scan_forum(token, url, now):
     try:
         return [article for article in parse_feed(fetch(url, service=f"{token} governance feed"),
-                Feed(token, url, urlsplit(url).hostname), now) if SIGNAL.search(article.title)]
+                Feed(token, url, urlsplit(url).hostname), now, lookback_hours=168)
+                if SIGNAL.search(article.title) or "burn" in article.title.lower()]
     except (ET.ParseError, ServiceError):
         logging.warning("Capital return discovery feed unavailable for %s", token)
         return []
@@ -494,6 +544,12 @@ def collect_capital_returns(now, articles, path=None, minimum_points=5):
             records = []
     quotes = market_quotes([row for row in records if row.get("stage") in {"approved", "executed"}], now)
     events = []
+    try:
+        spark = spark_treasury_burn(now)
+        if spark:
+            events.append(spark)
+    except (ArithmeticError, AttributeError, IndexError, KeyError, OSError, ServiceError, TypeError, ValueError):
+        logging.warning("SAEP-27 remains pending finalized evidence verification")
     for record in records:
         try:
             event = verified_event(record, now, quotes, minimum_points)

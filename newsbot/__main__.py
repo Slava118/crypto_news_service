@@ -46,7 +46,7 @@ def publish(path, state, story, telegram, previous_send=None):
     return message_id
 
 
-def run(path, dry_run, reviewed_sources=None, exchange=False, chains=False, capital=False):
+def run(path, dry_run, reviewed_sources=None, exchange=False, chains=False, capital=False, capital_event=None):
     state = load_state(path)
     if state["pending"] is not None:
         raise ServiceError("Unresolved publication reservation; reconcile Telegram before retrying")
@@ -56,6 +56,13 @@ def run(path, dry_run, reviewed_sources=None, exchange=False, chains=False, capi
     timestamp = now()
     logging.info("Loaded publication history with %d posts", len(state["posts"]))
     model = os.environ.get("GEMINI_MODEL") or DEFAULT_MODEL
+    if capital_event:
+        stories = capital_stories(path, state, timestamp, dry_run, lambda: required("GEMINI_API_KEY"), model, [])
+        selected = next((story for story in stories if story.event_key == capital_event), None)
+        if selected and not dry_run:
+            publish(path, state, selected, telegram)
+        logging.info("Requested capital event %s", "qualified" if selected else "not eligible or already published")
+        return
     structural_stories = []
     if exchange and not reviewed_sources:
         structural_stories = exchange_stories(
@@ -67,7 +74,7 @@ def run(path, dry_run, reviewed_sources=None, exchange=False, chains=False, capi
         ))
     rss_error = None
     try:
-        articles = collect(now())
+        articles = collect(now(), lookback_hours=168) if capital and not reviewed_sources else collect(now())
     except ServiceError as exc:
         rss_error = exc
         articles = []
@@ -75,6 +82,8 @@ def run(path, dry_run, reviewed_sources=None, exchange=False, chains=False, capi
         structural_stories.extend(capital_stories(
             path, state, timestamp, dry_run, lambda: required("GEMINI_API_KEY"), model, articles,
         ))
+        fresh_after = (timestamp - dt.timedelta(hours=36)).isoformat()
+        articles = [article for article in articles if article.published >= fresh_after]
     if rss_error:
         if not structural_stories:
             raise rss_error
@@ -132,9 +141,13 @@ def main():
                         help="include daily structural blockchain events in the publisher")
     parser.add_argument("--capital-returns", action="store_true",
                         help="include verified token buybacks and allocation changes")
+    parser.add_argument("--capital-event", help="publish a single verified capital-return event by identity")
     parser.add_argument("--reviewed-sources", help="restrict a live run to two reviewed source URLs")
     parser.add_argument("--history", default=".publication/history.json")
     args = parser.parse_args()
+    if args.capital_event and (not args.publish or args.reviewed_sources
+                               or not args.capital_event.startswith("capital-return:")):
+        parser.error("--capital-event requires --publish and a capital return identity")
     reviewed_sources = None
     if args.reviewed_sources is not None:
         urls = args.reviewed_sources.split()
@@ -160,7 +173,7 @@ def main():
         else:
             run(args.history, dry_run=not args.publish, reviewed_sources=reviewed_sources,
                 exchange=args.exchange_intelligence, chains=args.chain_intelligence,
-                capital=args.capital_returns)
+                capital=args.capital_returns, capital_event=args.capital_event)
         return 0
     except ServiceError as exc:
         logging.error("%s", exc)

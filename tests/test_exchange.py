@@ -126,7 +126,7 @@ class ExchangeTests(unittest.TestCase):
     @patch("newsbot.exchange_publisher.gemini")
     def test_daily_snapshot_reused_and_dry_run_does_not_persist(self, gemini, collect, save):
         [event] = market_events("spot", snapshot(), Thresholds())
-        collect.return_value = ({"markets": {}}, [event])
+        collect.return_value = ({"markets": {"spot": {}, "perps": {}}}, [event])
         gemini.return_value = {"stories": [{"id": 0, "score": 8}]}
         state = {"posts": []}
         key = lambda: "placeholder"
