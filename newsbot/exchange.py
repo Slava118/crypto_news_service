@@ -68,6 +68,7 @@ class Event:
     cooldown: int = 0
     executed_at: str = ""
     coin_id: str = ""
+    burn: dict | None = None
 
 
 def number(value):

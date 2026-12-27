@@ -230,6 +230,11 @@ def evm_execution(proof, kind, disposition):
     return settled, amount, acquired, f"{explorer}/tx/{txid}"
 
 
+def burn_reference(chain, asset, treasury, tx, quantity):
+    return {"chain": chain, "asset": asset.lower(), "treasury": treasury.lower(),
+            "tx": tx.lower(), "quantity": str(quantity)}
+
+
 def spark_treasury_burn(now):
     """Reconcile the known SAEP-27 discovery lead with official policy and Ethereum."""
     expected_day = dt.date(2026, 12, 25)
@@ -253,16 +258,22 @@ def spark_treasury_burn(now):
     observed = flow(transfer_rows({"logs": matching}), SPARK_TOKEN, SPARK_TREASURY, ZERO)
     if len(matching) != 1 or token_decimal(endpoint, SPARK_TOKEN, observed) != SPARK_BURN:
         raise ValueError("SAEP-27 burn amount could not be verified")
+    policy = "Under SAEP-27, Spark will burn 30% of future repurchases and distribute 70% to stSPK stakers."
+    if ("burn, once" in text and "SPK purchased each month" in text
+            and "does not change the buyback rates" in text):
+        policy = ("The treasury burn was a one-off. SAEP-27 keeps buyback rates unchanged and splits "
+                  "each month’s repurchased SPK between burns (30%) and stSPK staking rewards (70%).")
     summary = (
         f"{timestamp:%Y-%m-%d %H:%M} UTC. Spark burned 203.81M previously repurchased SPK held by its "
         "SubProxy, equal to 2.04% of the 10B genesis supply. The burn required no fresh purchases.\n\n"
-        "Under SAEP-27, Spark will burn 30% of future repurchases and distribute 70% to stSPK stakers."
+        f"{policy}"
     )
     return Event("capital-return:SPK:saep-27:treasury_burn:executed", expected_day.isoformat(),
                  "Spark permanently burns 203.81M treasury SPK under SAEP-27", summary,
                  [["Official SAEP-27", SPARK_TOPIC], ["Sky executive proposal", SPARK_SPELL],
                   ["Finalized Ethereum burn", f"{explorer}/tx/{SPARK_TX}"]], 3, ["onchain", "corporate"],
-                 executed_at=timestamp.isoformat(), coin_id=WATCH["SPK"][0])
+                 executed_at=timestamp.isoformat(), coin_id=WATCH["SPK"][0],
+                 burn=burn_reference("ethereum", SPARK_TOKEN, SPARK_TREASURY, SPARK_TX, SPARK_BURN))
 
 
 def sol_balance_change(meta, mint, owner):
@@ -406,9 +417,13 @@ def format_event(record, day, token, kind, stage, sources, funding, spent, acqui
     else:
         terms.append("Same-period issuance and unlocks unverified.")
     status = "approved" if stage == "approved" else "first execution confirmed"
+    burn = None
+    if acquired and record.get("disposition") == "burned" and record["execution"]["chain"] in EVM:
+        proof = record["execution"]
+        burn = burn_reference(proof["chain"], proof["asset"], proof["buyer"], proof["tx"], acquired)
     return Event(f"capital-return:{token}:{record['program_id']}:{kind}:{stage}", day.isoformat(),
                  f"{token} {instructions[kind]} {status}", " ".join(terms), sources, 3, ["onchain", "corporate"],
-                 executed_at=settled.isoformat() if settled else "", coin_id=coin or "")
+                 executed_at=settled.isoformat() if settled else "", coin_id=coin or "", burn=burn)
 
 
 def verified_event(record, now, quotes, minimum_points):
@@ -450,7 +465,8 @@ def verified_event(record, now, quotes, minimum_points):
                      "Fresh buyback spending and issuance offsets are unverified.",
                      [["Official decision", url], ["Finalized burn", f"{explorer}/tx/{txid}"]],
                      3, ["onchain", "corporate"], executed_at=settled.isoformat(),
-                     coin_id=record.get("coingecko_id") or WATCH.get(token, ("",))[0] or "")
+                     coin_id=record.get("coingecko_id") or WATCH.get(token, ("",))[0] or "",
+                     burn=burn_reference(proof["chain"], asset, treasury, txid, quantity))
     if kind == "resumed_buyback":
         paused = dt.date.fromisoformat(record["paused_since"])
         if paused >= day:

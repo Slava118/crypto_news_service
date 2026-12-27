@@ -1,8 +1,10 @@
 import datetime as dt
 import unittest
 from dataclasses import replace
+from decimal import Decimal
 from unittest.mock import patch
 
+from newsbot.capital_returns import SPARK_TOKEN, SPARK_TREASURY, SPARK_TX, TRANSFER, burn_reference
 from newsbot.exchange import Event
 from newsbot.exchange_publisher import as_story
 from newsbot.http import ServiceError
@@ -23,6 +25,39 @@ def preview(event=BURN, hours=25):
 
 
 class MarketContextTests(unittest.TestCase):
+    @patch("newsbot.market_context.quotes_at")
+    @patch("newsbot.burn_history.token_decimal", return_value=Decimal("100000000"))
+    @patch("newsbot.burn_history.finalized_receipt")
+    @patch("newsbot.burn_history.get_json")
+    def test_comparison_requires_matching_finalized_burn(self, index, receipt, decimals, quotes):
+        earlier = AT - dt.timedelta(days=180)
+        old_tx = "0x" + "1" * 64
+        topics = [TRANSFER, "0x" + SPARK_TREASURY[2:].zfill(64), "0x" + "0" * 64]
+        old = dict(address=SPARK_TOKEN, topics=topics, data=f"0x{10**26:064x}",
+                   transactionHash=old_tx, blockNumber="0x1", transactionIndex="0x0")
+        current = dict(old, transactionHash=SPARK_TX, blockNumber="0x2")
+        event = replace(BURN, burn=burn_reference("ethereum", SPARK_TOKEN, SPARK_TREASURY,
+                                                 SPARK_TX, 200000000))
+        index.return_value = {"status": "1", "result": [old]}
+        self.assertNotIn("Burn history", preview(event, hours=0))
+        receipt.assert_not_called()
+        index.return_value["result"].append(current)
+        receipt.return_value = ({"timestamp": hex(int(earlier.timestamp()))}, {"logs": [old]})
+        quotes.return_value = {"SPK": 0.02}
+        text = preview(event, hours=0)
+        self.assertIn("$2.00M at the time", text)
+        self.assertIn("2.0×", text)
+        self.assertIn(old_tx, text)
+        quotes.assert_called_once_with({"SPK": "spark-2"}, earlier)
+        quotes.return_value = {}
+        text = preview(event, hours=0)
+        self.assertIn("100.00M SPK", text)
+        self.assertNotIn("Historical USD", text)
+        receipt.return_value[1]["logs"] = [dict(old, removed=True)]
+        self.assertNotIn("Burn history", preview(event, hours=0))
+        receipt.side_effect = ServiceError("unavailable")
+        self.assertNotIn("Burn history", preview(event, hours=0))
+
     @patch("newsbot.market_context.get_json")
     def test_matched_peers_and_quiet_first_hour(self, fetch):
         def prices(url, service):

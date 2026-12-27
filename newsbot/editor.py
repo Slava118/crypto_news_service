@@ -137,6 +137,7 @@ class Story:
     context: tuple[tuple[str, str], ...] = ()
     extra_tag: str = ""
     price_sources: tuple[tuple[str, str], ...] = ()
+    context_sources: tuple[tuple[str, str], ...] = ()
 
     def classification_lines(self):
         names = " / ".join(TOPIC_LABELS[topic] for topic in self.topics)

@@ -50,6 +50,8 @@ class Telegram:
         body = f"{classification}\n\n📌 <b>{title}</b>\n\n{summary}"
         for heading, content in story.context:
             body += f"\n\n<b>{html.escape(heading)}</b>\n{html.escape(content)}"
+        for label, url in story.context_sources:
+            links += f' · <a href="{html.escape(url)}">{html.escape(label)}</a>'
         if story.price_sources:
             links += "\nDefiLlama · " + " · ".join(
                 f'<a href="{html.escape(url)}">{html.escape(label)}</a>'

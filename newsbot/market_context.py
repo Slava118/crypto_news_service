@@ -5,6 +5,7 @@ import logging
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 
+from .burn_history import burn_comparison
 from .capital_returns import WATCH
 from .exchange import SLUG, get_json, number
 from .http import ServiceError
@@ -141,10 +142,15 @@ def with_context(story, event, now, posts=()):
                   and post.get("event_date") and post["event_date"] < event.date), None)
     note, quiet, prices = market_note(event, token, kind, now, prior)
     sections = []
+    comparison, evidence = burn_comparison(event, token, quotes_at, price_url)
+    if comparison:
+        sections.append(("Burn history", comparison))
+    elif prior and not quiet:
+        sections.append(("Earlier decision", f"The program received approval on {prior}."))
     if note:
         sections.append(("Market reaction · USD" if stage == "executed" else "Market context · USD", note))
     if token in PROFILES:
         name, description = PROFILES[token]
         sections.append((f"What is {name}?", description))
     return replace(story, context=tuple(sections), extra_tag="" if quiet else TAGS.get(kind, ""),
-                   price_sources=prices)
+                   price_sources=prices, context_sources=evidence)
