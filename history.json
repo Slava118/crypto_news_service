@@ -1,7 +1,27 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-27",
+    "title": "Spark permanently burns 203.81M treasury SPK under SAEP-27",
+    "summary": "2026-12-25 17:16 UTC. Spark burned 203.81M previously repurchased SPK held by its SubProxy, equal to 2.04% of the 10B genesis supply. The transaction retired treasury holdings. No new buyback spending is attributed to the burn. SAEP-27 directs 30% of future repurchased SPK to burns and 70% to stSPK staking rewards. The supply percentage uses genesis supply.",
+    "score": 8,
+    "sentiment": 3,
+    "impact": "long_game",
+    "topics": [
+      "onchain",
+      "corporate"
+    ],
+    "urls": [
+      "https://forum.skyeco.com/t/saep-27-update-subproxy-management-to-fund-stspk-staking-rewards-from-spk-buybacks/28563",
+      "https://vote.sky.money/executive/template-executive-vote-upgrade-dssexeclib-to-v010-monthly-settlement-cycle-for-november-2026-treasury-management-function-execution-stusds-beam-parameter-updates-safe-harbor-agreement-update-prime-agent-proxy-spells-december-17-2026",
+      "https://etherscan.io/tx/0xe174e68143958af858c587ab69a22132a7066def95ccbec0685e95d41e7d745b"
+    ],
+    "event_key": "capital-return:SPK:saep-27:treasury_burn:executed",
+    "event_date": "2026-12-25",
+    "reserved_at": "2026-12-27T11:04:14.220236+00:00"
+  },
   "posts": [
     {
       "id": 1,
