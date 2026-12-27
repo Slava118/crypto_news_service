@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import urlencode, urljoin, urlsplit
 
 from .exchange import Event, SLUG, get_json, number
 from .feeds import CAPITAL_RETURN_SIGNAL as SIGNAL, Feed, canonical_url, parse_feed
@@ -39,7 +39,7 @@ FORUMS = {
     "GMX": "https://gov.gmx.io/latest.rss",
     "DYDX": "https://dydx.forum/latest.rss",
 }
-APPROVAL = re.compile(r"\b(?:has|have|was|were) (?:been )?(?:approved|ratified|adopted)\b|"
+APPROVAL = re.compile(r"\b(?:has|have|was|were) (?:been )?(?:approved|ratified|adopted|executed|completed)\b|"
                       r"\b(?:governance|dao|council|board|vote|proposal)\b.{0,65}"
                       r"\b(?:passed|approved|ratified|adopted)\b|"
                       r"\b(?:launches?|resumes?|has restarted|has resumed|is now live)\b", re.I)
@@ -120,7 +120,8 @@ def official_record(record, token):
     if not urlsplit(url).path.strip("/"):
         raise ValueError("a direct governance or policy record is required")
     quote = compact(record["official_quote"])
-    if len(quote) < 30 or not SIGNAL.search(quote) or not APPROVAL.search(quote) or UNCONFIRMED.search(quote):
+    pertinent = SIGNAL.search(quote) or (record.get("kind") == "treasury_burn" and "burn" in quote.lower())
+    if len(quote) < 30 or not pertinent or not APPROVAL.search(quote) or UNCONFIRMED.search(quote):
         raise ValueError("official quotation does not establish a confirmed decision")
     official_text, raw = public_record(url)
     if quote.casefold() not in official_text.casefold():
@@ -411,7 +412,7 @@ def format_event(record, day, token, kind, stage, sources, funding, spent, acqui
 
 def verified_event(record, now, quotes, minimum_points):
     kind, stage, token = (record[key] for key in ("kind", "stage", "token"))
-    if kind not in KINDS or stage not in {"approved", "executed"}:
+    if kind not in KINDS | {"treasury_burn"} or stage not in {"approved", "executed"}:
         return None
     if not re.fullmatch(r"[A-Z0-9][A-Z0-9-]{0,14}", token) or not SLUG.fullmatch(record["program_id"]):
         raise ValueError("invalid token or program identity")
@@ -420,6 +421,33 @@ def verified_event(record, now, quotes, minimum_points):
         return None
     if stage == "executed" and record.get("first_execution") is not True:
         return None
+    if kind == "treasury_burn":
+        if stage != "executed":
+            return None
+        url, quote, raw = official_record(record, token)
+        if not (re.search(r"one[ -]time|\bburn once\b", quote, re.I)
+                and re.search(r"treasury|subproxy", quote, re.I)
+                and re.search(r"previously (?:repurchased|acquired)|purchased through buybacks", quote, re.I)):
+            raise ValueError("official record does not verify a one-time burn of treasury holdings")
+        proof = record["execution"]
+        endpoint, explorer = EVM[proof["chain"]]
+        txid = hex_arg(proof["tx"], HASH)
+        asset, treasury = hex_arg(proof["asset"]), hex_arg(proof["buyer"])
+        if asset not in raw.casefold() or treasury not in raw.casefold():
+            raise ValueError("official record does not identify the token and treasury")
+        block, receipt = finalized_receipt(endpoint, txid)
+        if dt.datetime.fromtimestamp(int(block["timestamp"], 16), dt.UTC).date() != day:
+            raise ValueError("burn date differs from the official record")
+        quantity = token_decimal(endpoint, asset, flow(transfer_rows(receipt), asset, treasury, ZERO))
+        if not quantity or not supports_amount(quote, quantity, token):
+            raise ValueError("official amount does not match the finalized burn")
+        return Event(f"capital-return:{token}:{record['program_id']}:treasury_burn:executed", day.isoformat(),
+                     f"{token} confirms a one-time treasury burn",
+                     f"{day} UTC. The treasury permanently burned {compact_amount(quantity)} {token} "
+                     "from previously acquired holdings. The receipt records the burn of those holdings. "
+                     "Fresh buyback spending and issuance offsets are unverified.",
+                     [["Official decision", url], ["Finalized burn", f"{explorer}/tx/{txid}"]],
+                     3, ["onchain", "corporate"])
     if kind == "resumed_buyback":
         paused = dt.date.fromisoformat(record["paused_since"])
         if paused >= day:
@@ -499,7 +527,10 @@ def verified_event(record, now, quotes, minimum_points):
             sources.append(["Official account reference", account_record])
         required_accounts = (("payer", "payee", "payment_token") if kind == "revenue_allocation"
                              else ("payer", "buyer", "asset", "payment_token"))
-        if any(proof[field].casefold() not in official_raw.casefold() for field in required_accounts):
+        on_solana = proof["chain"] == "solana"
+        official_accounts = official_raw if on_solana else official_raw.casefold()
+        if any((proof[field] if on_solana else proof[field].casefold()) not in official_accounts
+               for field in required_accounts):
             raise ValueError("the official record does not identify the on-chain token and treasury accounts")
         verify = sol_execution if proof["chain"] == "solana" else evm_execution
         settled, spent, acquired, tx_url = verify(proof, kind, disposition)
@@ -531,7 +562,125 @@ def discover(articles, now):
     return sorted({canonical_url(article.url) for article in candidates})
 
 
-def collect_capital_returns(now, articles, path=None, minimum_points=5):
+def official_documents(urls):
+    """Resolve candidate links to registered primary records before model extraction."""
+    seen = set()
+    documents = []
+    for candidate in urls:
+        try:
+            host = urlsplit(candidate).hostname or ""
+            matches = [token for token, (_, *domains) in WATCH.items()
+                       if any(host_matches(host, domain) for domain in domains)]
+            if matches:
+                links = [(candidate, token, None) for token in matches]
+            else:
+                raw = fetch(candidate, service="Capital return candidate").decode("utf-8")
+                hrefs = {canonical_url(urljoin(candidate, link)) for link in re.findall(
+                    r"""href\s*=\s*["']([^"']+)["']""", raw, re.I)}
+                links = []
+                for href in sorted(hrefs):
+                    target = urlsplit(href)
+                    if not target.path.strip("/"):
+                        continue
+                    for token, (_, *domains) in WATCH.items():
+                        if any(host_matches(target.hostname, domain) for domain in domains):
+                            links.append((href, token, None))
+                for href in sorted(hrefs):
+                    target = urlsplit(href)
+                    match = re.fullmatch(r"/en/coins/([a-z0-9-]+)", target.path)
+                    if target.hostname != "coingecko.com" or not match:
+                        continue
+                    coin_id = match[1]
+                    registry = get_json(f"https://api.coingecko.com/api/v3/coins/{coin_id}", "CoinGecko token registry")
+                    token = registry["symbol"].upper()
+                    domains = {urlsplit(url).hostname for url in registry["links"]["homepage"] if url}
+                    for link in sorted(hrefs):
+                        official_host = urlsplit(link).hostname
+                        if official_host and urlsplit(link).path.strip("/") and any(
+                                domain and host_matches(official_host, domain) for domain in domains):
+                            links.append((link, token, registry))
+            for url, token, registry in links:
+                if (url, token) in seen:
+                    continue
+                seen.add((url, token))
+                try:
+                    text, raw = public_record(url)
+                    if not SIGNAL.search(text):
+                        continue
+                    document = {"official_url": url, "token": token, "text": text[:18000],
+                                "references": re.findall(r"0x[0-9a-fA-F]{40,64}\b", raw)[:100]}
+                    if registry:
+                        document["registry"] = {"id": registry["id"], "platforms": registry.get("platforms", {})}
+                    documents.append(document)
+                except (ServiceError, ValueError, UnicodeError, KeyError, TypeError):
+                    continue
+        except (ServiceError, ValueError, UnicodeError, KeyError, TypeError):
+            continue
+    return documents
+
+
+def extract_official_events(documents, extract):
+    if not documents:
+        return []
+    result = extract(documents)
+    if not isinstance(result, dict) or not isinstance(result.get("records"), list):
+        return []
+    records = []
+    registries = {}
+    for record in result["records"]:
+        if not isinstance(record, dict):
+            continue
+        source = record.pop("document", None)
+        if type(source) is not int or not 0 <= source < len(documents):
+            continue
+        document = documents[source]
+        token, url = document["token"], document["official_url"]
+        record.update(token=token, official_url=url)
+        if not re.search(rf"\b{re.escape(token)}\b", str(record.get("official_quote", "")), re.I):
+            continue
+        if record.get("stage") == "approved":
+            # The document must show the dated decision, rather than a publication date
+            # inferred from a secondary headline.
+            try:
+                date = dt.date.fromisoformat(record["date"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            labels = (date.isoformat(), f"{date:%B} {date.day}, {date.year}",
+                      f"{date.day} {date:%B} {date.year}")
+            if not any(label.casefold() in document["text"].casefold() for label in labels):
+                continue
+        registry = document.get("registry")
+        if token not in WATCH and not registry:
+            continue
+        if record.get("stage") == "executed" and record.get("kind") != "revenue_allocation":
+            proof = record.get("execution")
+            if not isinstance(proof, dict):
+                continue
+            if registry is None:
+                coin = WATCH[token][0]
+                if not coin:
+                    continue
+                try:
+                    if coin not in registries:
+                        registries[coin] = get_json(f"https://api.coingecko.com/api/v3/coins/{coin}", "CoinGecko token registry")
+                    registry = registries[coin]
+                except ServiceError:
+                    continue
+            platform = {"arbitrum": "arbitrum-one", "optimism": "optimistic-ethereum"}.get(
+                proof.get("chain"), proof.get("chain"))
+            contract = registry.get("platforms", {}).get(platform)
+            asset = proof.get("asset")
+            if not isinstance(contract, str) or not contract or not isinstance(asset, str):
+                continue
+            if (contract != asset if platform == "solana" else contract.casefold() != asset.casefold()):
+                continue
+        if token not in WATCH:
+            record.update(official_domain=urlsplit(url).hostname, coingecko_id=registry["id"])
+        records.append(record)
+    return records
+
+
+def collect_capital_returns(now, articles, path=None, minimum_points=5, extract=None, queued=()):
     candidates = discover(articles, now)
     records = []
     if path:
@@ -542,6 +691,13 @@ def collect_capital_returns(now, articles, path=None, minimum_points=5):
         except (OSError, ValueError):
             logging.warning("Capital return evidence is unavailable or invalid")
             records = []
+    if extract and (candidates or queued):
+        try:
+            documents = official_documents(sorted(set(candidates).union(queued)))
+            for start in range(0, len(documents), 12):
+                records.extend(extract_official_events(documents[start:start + 12], extract))
+        except ServiceError as exc:
+            logging.warning("Capital return discovery evidence remains pending: %s", exc)
     quotes = market_quotes([row for row in records if row.get("stage") in {"approved", "executed"}], now)
     events = []
     try:

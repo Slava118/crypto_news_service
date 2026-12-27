@@ -4,8 +4,8 @@ from decimal import Decimal
 from unittest.mock import patch
 
 from newsbot.capital_returns import (
-    SPARK_BURN, SPARK_TOKEN, SPARK_TREASURY, TRANSFER, ZERO, evm_execution, official_record,
-    sol_balance_change, spark_treasury_burn, supports_amount, verified_event,
+    SPARK_BURN, SPARK_TOKEN, SPARK_TREASURY, TRANSFER, ZERO, evm_execution, extract_official_events,
+    official_record, sol_balance_change, spark_treasury_burn, supports_amount, verified_event,
 )
 from newsbot.exchange import already_reported, token_events, Thresholds
 
@@ -146,3 +146,13 @@ class CapitalReturnsTests(unittest.TestCase):
         self.assertIn("2.04% of the 10B genesis supply", event.summary)
         self.assertIn("previously repurchased", event.summary)
         self.assertTrue(already_reported(event, [{"event_key": event.key, "event_date": event.date}]))
+
+    def test_discovered_approval_uses_primary_identity_and_visible_date(self):
+        primary = {"official_url": URL, "token": "AAVE", "text": f"{QUOTE} December 23, 2026"}
+        extracted = dict(RECORD, document=0, official_url="https://untrusted.example/", token="FAKE",
+                         official_quote=f"AAVE. {QUOTE}")
+        [verified] = extract_official_events([primary], lambda _: {"records": [dict(extracted)]})
+        self.assertEqual((verified["official_url"], verified["token"]), (URL, "AAVE"))
+        self.assertEqual(extract_official_events([primary], lambda _: {"records": [
+            dict(extracted, date="2026-12-24"),
+        ]}), [])

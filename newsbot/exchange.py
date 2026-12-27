@@ -414,6 +414,14 @@ def collect_daily(now, thresholds, evidence_path=None):
 def already_reported(event, posts):
     date = dt.date.fromisoformat(event.date)
     for post in posts:
+        if event.key.startswith("capital-return:") and post.get("event_key", "").startswith("capital-return:"):
+            new = event.key.split(":")
+            old = post["event_key"].split(":")
+            if len(new) == len(old) == 5 and new[1] == old[1] and new[-2:] == old[-2:]:
+                links = {canonical_url(url) for label, url in event.sources
+                         if label.startswith("Finalized") or url == event.sources[0][1]}
+                if links.intersection(post.get("urls", [])):
+                    return True
         if post.get("event_key") == event.key:
             if not event.cooldown or abs((date - dt.date.fromisoformat(post["event_date"])).days) < event.cooldown:
                 return True
