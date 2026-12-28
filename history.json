@@ -13381,30 +13381,9 @@
     "events": []
   },
   "capital_returns": {
-    "date": "2026-12-27",
-    "snapshots": [
-      {
-        "checked_at": "2026-12-23T23:37:54.657692+00:00",
-        "candidate_urls": []
-      },
-      {
-        "checked_at": "2026-12-24T04:39:14.163683+00:00",
-        "candidate_urls": []
-      },
-      {
-        "checked_at": "2026-12-25T04:26:36.687833+00:00",
-        "candidate_urls": []
-      },
-      {
-        "checked_at": "2026-12-26T04:18:36.212372+00:00",
-        "candidate_urls": []
-      },
-      {
-        "checked_at": "2026-12-27T01:09:11.080597+00:00",
-        "candidate_urls": []
-      }
-    ],
-    "events": []
+    "pending_candidates": {
+      "https://theblock.co/news/markets/2026-12-28-strategy-skips-bitcoin-purchases-spends-243-million-strc-buyback-strive-adds-94-btc-457923": "2026-12-28"
+    }
   },
   "chain_intelligence": {
     "date": "2026-12-28",
