@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-29",
+    "title": "Vietnam Grants First Cryptocurrency Exchange License to SCEX",
+    "summary": "Vietnam has issued its first cryptocurrency exchange license, approving the Sacom Crypto Asset Exchange (SCEX) as the country's regulated market takes shape.",
+    "score": 8,
+    "sentiment": 3,
+    "impact": "long_game",
+    "topics": [
+      "regulation",
+      "adoption"
+    ],
+    "urls": [
+      "https://cointelegraph.com/news/vietnam-first-crypto-exchange-license-scex",
+      "https://theblock.co/news/regulation/2026-12-28-vietnam-grants-scex-first-crypto-exchange-license-regulated-market-takes-shape-457936"
+    ],
+    "reserved_at": "2026-12-29T02:08:30.941208+00:00"
+  },
   "posts": [
     {
       "id": 1,
