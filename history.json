@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-30",
+    "title": "Coinbase Confirms $87.5 Million Corporate Loss Due to Solana Deposit Bug",
+    "summary": "Coinbase has confirmed an $87.5 million loss of corporate funds stemming from a Solana deposit bug exploited over Christmas. Analysts note that the attacker rehearsed the operation for months, utilizing numerous test actions across multiple accounts before executing the exploit. Coinbase stated that customer assets remained untouched and that automated safeguards have since been introduced to halt vulnerable Solana processing.",
+    "score": 9,
+    "sentiment": 2,
+    "impact": "market_mover",
+    "topics": [
+      "security",
+      "corporate"
+    ],
+    "urls": [
+      "https://coindesk.com/business/2026/12/30/coinbase-says-solana-deposit-bug-behind-usd87-5-million-hack-of-corporate-funds",
+      "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit"
+    ],
+    "reserved_at": "2026-12-30T15:44:35.900176+00:00"
+  },
   "posts": [
     {
       "id": 1,
