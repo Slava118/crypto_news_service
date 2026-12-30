@@ -4835,7 +4835,7 @@
     }
   ],
   "exchange_intelligence": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "snapshots": [
       {
         "checked_at": "2026-12-23T23:37:54.657692+00:00",
@@ -14837,6 +14837,90 @@
             "market_cap_usd": null,
             "fdv_usd": null,
             "circulating_supply": null
+          }
+        }
+      },
+      {
+        "checked_at": "2026-12-30T00:03:34.478553+00:00",
+        "markets": {},
+        "tokens": {
+          "hyperliquid": {
+            "symbol": "HYPE",
+            "protocol_revenue_usd": 2004836,
+            "holder_revenue_usd": 2004836,
+            "market_cap_usd": 15222273092,
+            "fdv_usd": 61419174708,
+            "circulating_supply": 234924502.18164432,
+            "priced_at": "2026-12-30T00:02:51+00:00",
+            "source": "https://www.coingecko.com/en/coins/hyperliquid"
+          },
+          "edgex": {
+            "symbol": "EDGE",
+            "protocol_revenue_usd": 42282,
+            "holder_revenue_usd": 0,
+            "market_cap_usd": 77365759,
+            "fdv_usd": 221045026,
+            "circulating_supply": 350000000.0,
+            "priced_at": "2026-12-30T00:02:51+00:00",
+            "source": "https://www.coingecko.com/en/coins/edgex"
+          },
+          "jupiter": {
+            "symbol": "JUP",
+            "protocol_revenue_usd": 75700.42,
+            "holder_revenue_usd": 0,
+            "market_cap_usd": 645739073,
+            "fdv_usd": 1302459475,
+            "circulating_supply": 3401817312.34,
+            "priced_at": "2026-12-30T00:02:51+00:00",
+            "source": "https://www.coingecko.com/en/coins/jupiter-exchange-solana"
+          },
+          "dydx": {
+            "symbol": "DYDX",
+            "protocol_revenue_usd": 2335,
+            "holder_revenue_usd": 2212,
+            "market_cap_usd": 44686912,
+            "fdv_usd": 50615378,
+            "circulating_supply": 846094216.4305754,
+            "priced_at": "2026-12-30T00:02:51+00:00",
+            "source": "https://www.coingecko.com/en/coins/dydx-chain"
+          },
+          "grvt": {
+            "symbol": "GRVT",
+            "protocol_revenue_usd": null,
+            "holder_revenue_usd": 0,
+            "market_cap_usd": null,
+            "fdv_usd": null,
+            "circulating_supply": null
+          },
+          "aster": {
+            "symbol": "ASTER",
+            "protocol_revenue_usd": null,
+            "holder_revenue_usd": null,
+            "market_cap_usd": 985337972,
+            "fdv_usd": 3007336215,
+            "circulating_supply": 2530177866.4978886,
+            "priced_at": "2026-12-30T00:02:51+00:00",
+            "source": "https://www.coingecko.com/en/coins/aster-2"
+          },
+          "lighter": {
+            "symbol": "LIT",
+            "protocol_revenue_usd": 105258,
+            "holder_revenue_usd": 81275,
+            "market_cap_usd": 550056716,
+            "fdv_usd": 2159559301,
+            "circulating_supply": 250100006.0,
+            "priced_at": "2026-12-30T00:02:51+00:00",
+            "source": "https://www.coingecko.com/en/coins/lighter"
+          },
+          "gmx": {
+            "symbol": "GMX",
+            "protocol_revenue_usd": 36129,
+            "holder_revenue_usd": 33737,
+            "market_cap_usd": 71849363,
+            "fdv_usd": 71849363,
+            "circulating_supply": 10762253.94373582,
+            "priced_at": "2026-12-30T00:02:51+00:00",
+            "source": "https://www.coingecko.com/en/coins/gmx"
           }
         }
       }
