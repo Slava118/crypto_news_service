@@ -1,24 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2026-12-31",
-    "title": "New York Aligns State Stablecoin Rules With Federal GENIUS Act Ahead of Rollout",
-    "summary": "New York financial regulators have overhauled their regulatory framework to synchronize state stablecoin rules with the federal GENIUS Act, which is scheduled to take effect in January. The state is seeking federal certification to continue supervising stablecoin issuers under the aligned standards.",
-    "score": 8,
-    "sentiment": 3,
-    "impact": "long_game",
-    "topics": [
-      "regulation",
-      "stablecoins"
-    ],
-    "urls": [
-      "https://coindesk.com/policy/2026/12/30/new-york-says-new-stablecoin-regime-meets-genius-act-standards",
-      "https://cointelegraph.com/news/new-york-overhauls-stablecoin-rules-genius-act-rollout"
-    ],
-    "reserved_at": "2026-12-30T21:46:58.347655+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4916,6 +4899,23 @@
       "urls": [
         "https://coindesk.com/policy/2026/12/30/crypto-exchanges-warn-european-users-of-trading-withdrawal-restrictions-as-tax-deadline-looms",
         "https://cointelegraph.com/news/eu-crypto-user-jan-1-dac8-tax-deadline"
+      ]
+    },
+    {
+      "id": 596,
+      "day": "2026-12-31",
+      "title": "New York Aligns State Stablecoin Rules With Federal GENIUS Act Ahead of Rollout",
+      "summary": "New York financial regulators have overhauled their regulatory framework to synchronize state stablecoin rules with the federal GENIUS Act, which is scheduled to take effect in January. The state is seeking federal certification to continue supervising stablecoin issuers under the aligned standards.",
+      "score": 8,
+      "sentiment": 3,
+      "impact": "long_game",
+      "topics": [
+        "regulation",
+        "stablecoins"
+      ],
+      "urls": [
+        "https://coindesk.com/policy/2026/12/30/new-york-says-new-stablecoin-regime-meets-genius-act-standards",
+        "https://cointelegraph.com/news/new-york-overhauls-stablecoin-rules-genius-act-rollout"
       ]
     }
   ],
