@@ -1,7 +1,24 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": null,
+  "pending": {
+    "id": 0,
+    "day": "2026-12-30",
+    "title": "21Shares to Shutter Nine U.S. Crypto ETFs in January Following Routine Review",
+    "summary": "Asset manager 21Shares is shutting down nine of its U.S. crypto exchange-traded funds in January, including Ethereum and Solana staking funds as well as a Dogecoin ETF, following a routine product review.",
+    "score": 8,
+    "sentiment": 2,
+    "impact": "market_mover",
+    "topics": [
+      "flows",
+      "corporate"
+    ],
+    "urls": [
+      "https://coindesk.com/markets/2026/12/30/21shares-shuts-dogecoin-ether-and-sol-etfs-as-it-cuts-most-of-its-u-s-lineup",
+      "https://cointelegraph.com/news/21shares-to-shutter-9-us-crypto-etfs-in-january"
+    ],
+    "reserved_at": "2026-12-30T07:34:31.940877+00:00"
+  },
   "posts": [
     {
       "id": 1,
