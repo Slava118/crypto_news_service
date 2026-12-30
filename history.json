@@ -1,24 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2026-12-30",
-    "title": "European Crypto Exchanges Warn Users of Tax Compliance Restrictions Ahead of Deadline",
-    "summary": "Cryptocurrency platforms operating in Europe, including Bitvavo, Bybit EU, and Bitonic, have warned users of upcoming trading and withdrawal restrictions. The warnings come as platforms face a strict regulatory deadline to collect detailed tax residency information from existing customers.",
-    "score": 8,
-    "sentiment": 3,
-    "impact": "long_game",
-    "topics": [
-      "regulation",
-      "adoption"
-    ],
-    "urls": [
-      "https://coindesk.com/policy/2026/12/30/crypto-exchanges-warn-european-users-of-trading-withdrawal-restrictions-as-tax-deadline-looms",
-      "https://cointelegraph.com/news/eu-crypto-user-jan-1-dac8-tax-deadline"
-    ],
-    "reserved_at": "2026-12-30T15:45:39.317581+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4899,6 +4882,23 @@
       "urls": [
         "https://coindesk.com/business/2026/12/30/coinbase-says-solana-deposit-bug-behind-usd87-5-million-hack-of-corporate-funds",
         "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit"
+      ]
+    },
+    {
+      "id": 595,
+      "day": "2026-12-30",
+      "title": "European Crypto Exchanges Warn Users of Tax Compliance Restrictions Ahead of Deadline",
+      "summary": "Cryptocurrency platforms operating in Europe, including Bitvavo, Bybit EU, and Bitonic, have warned users of upcoming trading and withdrawal restrictions. The warnings come as platforms face a strict regulatory deadline to collect detailed tax residency information from existing customers.",
+      "score": 8,
+      "sentiment": 3,
+      "impact": "long_game",
+      "topics": [
+        "regulation",
+        "adoption"
+      ],
+      "urls": [
+        "https://coindesk.com/policy/2026/12/30/crypto-exchanges-warn-european-users-of-trading-withdrawal-restrictions-as-tax-deadline-looms",
+        "https://cointelegraph.com/news/eu-crypto-user-jan-1-dac8-tax-deadline"
       ]
     }
   ],
