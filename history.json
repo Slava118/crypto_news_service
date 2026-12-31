@@ -17795,7 +17795,7 @@
     }
   },
   "chain_intelligence": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "snapshots": [
       {
         "date": "2026-12-26",
@@ -21376,6 +21376,847 @@
                   ]
                 ],
                 "share_pct": 0.9582142524529154
+              }
+            }
+          }
+        },
+        "verified_evidence": []
+      },
+      {
+        "date": "2026-12-30",
+        "checked_at": "2026-12-31T02:06:51.697416+00:00",
+        "chains": {
+          "Solana": {
+            "layer": "L1 or standalone",
+            "metrics": {
+              "dex_volume": {
+                "value": 641427174.64,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/dexs/chains"
+                  ]
+                ],
+                "share_pct": 12.506079312201626
+              },
+              "stablecoins": {
+                "value": 12799624011,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/stablecoins/chains"
+                  ]
+                ],
+                "share_pct": 4.59306349851709
+              },
+              "tvl": {
+                "value": 3871212041,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/chains"
+                  ]
+                ],
+                "share_pct": 6.357149292002843
+              },
+              "app_revenue": {
+                "value": 1253683.7900000005,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama · chain protocol revenue",
+                    "https://defillama.com/fees/chain/solana"
+                  ]
+                ]
+              }
+            },
+            "latest_reported": {
+              "burn": {
+                "value": 990.4840509636916,
+                "unit": "SOL",
+                "date": "2026-12-29",
+                "sources": [
+                  [
+                    "Solana Observer",
+                    "https://solana-observer.com/methodology"
+                  ]
+                ]
+              },
+              "staking_apy": {
+                "value": 5.608166607202206,
+                "unit": "%",
+                "date": "2026-12-29",
+                "sources": [
+                  [
+                    "Solana Observer",
+                    "https://solana-observer.com/methodology"
+                  ]
+                ]
+              },
+              "gross_issuance": {
+                "value": 56269.84530509955,
+                "unit": "SOL",
+                "date": "2026-12-29",
+                "sources": [
+                  [
+                    "Solana Observer",
+                    "https://solana-observer.com/methodology"
+                  ]
+                ]
+              },
+              "staking_inflation_rewards": {
+                "value": 41251.90998952371,
+                "unit": "SOL",
+                "date": "2026-12-29",
+                "sources": [
+                  [
+                    "Solana Observer",
+                    "https://solana-observer.com/methodology"
+                  ]
+                ]
+              },
+              "voting_inflation_rewards": {
+                "value": 15017.93531557585,
+                "unit": "SOL",
+                "date": "2026-12-29",
+                "sources": [
+                  [
+                    "Solana Observer",
+                    "https://solana-observer.com/methodology"
+                  ]
+                ]
+              },
+              "inflation_funded_staking_rate": {
+                "value": 3.616985543854514,
+                "unit": "% annualized",
+                "date": "2026-12-29",
+                "sources": [
+                  [
+                    "Solana Observer",
+                    "https://solana-observer.com/methodology"
+                  ]
+                ]
+              }
+            },
+            "rpc_observation": {
+              "circulating_supply": 596851747.1828914,
+              "total_supply": 640157957.1053582,
+              "inflation_rate_pct": 3.4896789437498876,
+              "source": "https://api.mainnet-beta.solana.com"
+            },
+            "simd_0550": {
+              "status": "inactive",
+              "sources": [
+                [
+                  "Solana Foundation",
+                  "https://solana.com/upgrades/faster-sol-disinflation"
+                ]
+              ]
+            }
+          },
+          "Ethereum": {
+            "layer": "Ethereum L1",
+            "metrics": {
+              "total_supply": {
+                "value": 122350328.71856338,
+                "unit": "ETH",
+                "sources": [
+                  [
+                    "ultrasound.money",
+                    "https://ultrasound.money"
+                  ]
+                ]
+              },
+              "net_supply": {
+                "value": 2876.138116016984,
+                "unit": "ETH",
+                "sources": [
+                  [
+                    "ultrasound.money",
+                    "https://ultrasound.money"
+                  ]
+                ]
+              },
+              "burn": {
+                "value": 83.263393926,
+                "unit": "ETH",
+                "sources": [
+                  [
+                    "ethwatch · CC BY 4.0",
+                    "https://ethwatch.org/methodology/issuance/"
+                  ]
+                ]
+              },
+              "execution_base_fee_burn": {
+                "value": 83.121504598,
+                "unit": "ETH",
+                "sources": [
+                  [
+                    "ethwatch · CC BY 4.0",
+                    "https://ethwatch.org/methodology/issuance/"
+                  ]
+                ]
+              },
+              "blob_fee_burn": {
+                "value": 0.141889328,
+                "unit": "ETH",
+                "sources": [
+                  [
+                    "ethwatch · CC BY 4.0",
+                    "https://ethwatch.org/methodology/issuance/"
+                  ]
+                ]
+              },
+              "holder_fee_burn": {
+                "value": 83.263393926,
+                "unit": "ETH",
+                "sources": [
+                  [
+                    "ethwatch · CC BY 4.0",
+                    "https://ethwatch.org/methodology/issuance/"
+                  ]
+                ]
+              },
+              "chain_fees": {
+                "value": 295639,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama Ethereum fees",
+                    "https://defillama.com/fees/chain/ethereum"
+                  ]
+                ]
+              },
+              "execution_priority_fees_usd": {
+                "value": 164368,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama Ethereum fees",
+                    "https://defillama.com/fees/chain/ethereum"
+                  ]
+                ]
+              },
+              "dex_volume": {
+                "value": 1172755733.55,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/dexs/chains"
+                  ]
+                ],
+                "share_pct": 22.865536100566818
+              },
+              "stablecoins": {
+                "value": 130968474748,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/stablecoins/chains"
+                  ]
+                ],
+                "share_pct": 46.99720244161288
+              },
+              "tvl": {
+                "value": 33655453307,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/chains"
+                  ]
+                ],
+                "share_pct": 55.26763682708585
+              },
+              "app_revenue": {
+                "value": 1888227.77,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama · chain protocol revenue",
+                    "https://defillama.com/fees/chain/ethereum"
+                  ]
+                ]
+              }
+            },
+            "live_observation": {
+              "consensus_issuance_rolling_24h_eth": 2959.942344009,
+              "issuance_source": [
+                "ultrasound.money",
+                "https://ultrasound.money"
+              ],
+              "total_staked_eth": {
+                "value": 44560293,
+                "source": [
+                  "ethwatch · CC BY 4.0",
+                  "https://ethwatch.org/methodology/issuance/"
+                ]
+              },
+              "staked_share_of_total_supply_pct": {
+                "value": 36.4,
+                "source": [
+                  "ethwatch · CC BY 4.0",
+                  "https://ethwatch.org/methodology/issuance/"
+                ]
+              },
+              "consensus_yield_pct": {
+                "value": 2.66,
+                "source": [
+                  "ethwatch · CC BY 4.0",
+                  "https://ethwatch.org/methodology/issuance/"
+                ]
+              },
+              "execution_priority_tips_30d_eth_estimate": {
+                "value": 2723,
+                "source": [
+                  "ethwatch · CC BY 4.0",
+                  "https://ethwatch.org/methodology/issuance/"
+                ]
+              },
+              "circulating_supply": {
+                "value": 122349758.77169152,
+                "as_of": "2026-12-31T02:05:46+00:00",
+                "source": [
+                  "CoinGecko",
+                  "https://www.coingecko.com/en/coins/ethereum"
+                ]
+              }
+            }
+          },
+          "BSC": {
+            "layer": "L1 or standalone",
+            "metrics": {
+              "dex_volume": {
+                "value": 946745362.2100002,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/dexs/chains"
+                  ]
+                ],
+                "share_pct": 18.458950690548058
+              },
+              "stablecoins": {
+                "value": 13584599143,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/stablecoins/chains"
+                  ]
+                ],
+                "share_pct": 4.87474682163145
+              },
+              "tvl": {
+                "value": 3601741643,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/chains"
+                  ]
+                ],
+                "share_pct": 5.914635802243468
+              }
+            }
+          },
+          "Tron": {
+            "layer": "L1 or standalone",
+            "metrics": {
+              "dex_volume": {
+                "value": 45170695,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/dexs/chains"
+                  ]
+                ],
+                "share_pct": 0.8807052719185515
+              },
+              "stablecoins": {
+                "value": 89590023791,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/stablecoins/chains"
+                  ]
+                ],
+                "share_pct": 32.14880903939701
+              },
+              "tvl": {
+                "value": 4030031856,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/chains"
+                  ]
+                ],
+                "share_pct": 6.617956828193102
+              }
+            }
+          },
+          "Sui": {
+            "layer": "L1 or standalone",
+            "metrics": {
+              "dex_volume": {
+                "value": 16218356.78,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/dexs/chains"
+                  ]
+                ],
+                "share_pct": 0.31621369381192793
+              },
+              "stablecoins": {
+                "value": 592106466,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/stablecoins/chains"
+                  ]
+                ],
+                "share_pct": 0.21247363156006305
+              },
+              "tvl": {
+                "value": 391159770,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/chains"
+                  ]
+                ],
+                "share_pct": 0.6423469002935701
+              }
+            }
+          },
+          "Monad": {
+            "layer": "L1 or standalone",
+            "metrics": {
+              "dex_volume": {
+                "value": 22979785.91,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/dexs/chains"
+                  ]
+                ],
+                "share_pct": 0.4480431084466743
+              },
+              "stablecoins": {
+                "value": 456199869,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/stablecoins/chains"
+                  ]
+                ],
+                "share_pct": 0.16370441542122094
+              },
+              "tvl": {
+                "value": 627111276,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/chains"
+                  ]
+                ],
+                "share_pct": 1.0298170087321237
+              }
+            }
+          },
+          "Base": {
+            "layer": "Ethereum L2",
+            "metrics": {
+              "dex_volume": {
+                "value": 1004839124.5099999,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/dexs/chains"
+                  ]
+                ],
+                "share_pct": 19.591620504975154
+              },
+              "stablecoins": {
+                "value": 5061226415,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/stablecoins/chains"
+                  ]
+                ],
+                "share_pct": 1.8161888415229175
+              },
+              "tvl": {
+                "value": 4261109114,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/chains"
+                  ]
+                ],
+                "share_pct": 6.99742264188002
+              }
+            }
+          },
+          "Arbitrum": {
+            "layer": "Ethereum L2",
+            "metrics": {
+              "dex_volume": {
+                "value": 159914907.79,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/dexs/chains"
+                  ]
+                ],
+                "share_pct": 3.1179042595873727
+              },
+              "stablecoins": {
+                "value": 2910436656,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/stablecoins/chains"
+                  ]
+                ],
+                "share_pct": 1.0443916444679493
+              },
+              "tvl": {
+                "value": 1119763049,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/chains"
+                  ]
+                ],
+                "share_pct": 1.83883000950846
+              }
+            }
+          },
+          "OP Mainnet": {
+            "layer": "Ethereum L2",
+            "metrics": {
+              "dex_volume": {
+                "value": 13622306.56,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/dexs/chains"
+                  ]
+                ],
+                "share_pct": 0.2655977997036058
+              },
+              "stablecoins": {
+                "value": 550999269,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/stablecoins/chains"
+                  ]
+                ],
+                "share_pct": 0.19772257591149167
+              },
+              "tvl": {
+                "value": 400387054,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/chains"
+                  ]
+                ],
+                "share_pct": 0.6574995763357113
+              }
+            }
+          },
+          "Starknet": {
+            "layer": "Ethereum L2",
+            "metrics": {
+              "dex_volume": {
+                "value": 92716.57,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/dexs/chains"
+                  ]
+                ],
+                "share_pct": 0.0018077200714579533
+              },
+              "stablecoins": {
+                "value": 33539136,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/stablecoins/chains"
+                  ]
+                ],
+                "share_pct": 0.01203530519341913
+              },
+              "tvl": {
+                "value": 37552150,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/chains"
+                  ]
+                ],
+                "share_pct": 0.061666635993418206
+              }
+            }
+          },
+          "ZKsync Era": {
+            "layer": "Ethereum L2",
+            "metrics": {
+              "dex_volume": {
+                "value": 431033.62,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/dexs/chains"
+                  ]
+                ],
+                "share_pct": 0.008403979206167573
+              },
+              "stablecoins": {
+                "value": 32117049,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/stablecoins/chains"
+                  ]
+                ],
+                "share_pct": 0.011524998337076918
+              },
+              "tvl": {
+                "value": 8560353,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/chains"
+                  ]
+                ],
+                "share_pct": 0.014057468678255853
+              }
+            }
+          },
+          "Linea": {
+            "layer": "Ethereum L2",
+            "metrics": {
+              "dex_volume": {
+                "value": 210347.8,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/dexs/chains"
+                  ]
+                ],
+                "share_pct": 0.0041012080154283455
+              },
+              "stablecoins": {
+                "value": 30419762,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/stablecoins/chains"
+                  ]
+                ],
+                "share_pct": 0.010915937714709582
+              },
+              "tvl": {
+                "value": 14856643,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/chains"
+                  ]
+                ],
+                "share_pct": 0.02439698382023838
+              }
+            }
+          },
+          "Hyperliquid L1": {
+            "layer": "L1 or standalone",
+            "metrics": {
+              "dex_volume": {
+                "value": 220768237.27,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/dexs/chains"
+                  ]
+                ],
+                "share_pct": 4.3043781025697
+              },
+              "stablecoins": {
+                "value": 5652226119,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/stablecoins/chains"
+                  ]
+                ],
+                "share_pct": 2.0282653185931787
+              },
+              "tvl": {
+                "value": 2288908617,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/chains"
+                  ]
+                ],
+                "share_pct": 3.7587540129323433
+              }
+            }
+          },
+          "Robinhood Chain": {
+            "layer": "Ethereum L2",
+            "metrics": {
+              "dex_volume": {
+                "value": 175461867.67000002,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/dexs/chains"
+                  ]
+                ],
+                "share_pct": 3.4210275462364317
+              },
+              "stablecoins": {
+                "value": 968409762,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/stablecoins/chains"
+                  ]
+                ],
+                "share_pct": 0.34750767097746293
+              },
+              "tvl": {
+                "value": 1022656437,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/chains"
+                  ]
+                ],
+                "share_pct": 1.6793654224007153
+              }
+            }
+          },
+          "Polygon": {
+            "layer": "L1 or standalone",
+            "metrics": {
+              "dex_volume": {
+                "value": 106291986.45,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/dexs/chains"
+                  ]
+                ],
+                "share_pct": 2.0724036419897955
+              },
+              "stablecoins": {
+                "value": 2846545578,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/stablecoins/chains"
+                  ]
+                ],
+                "share_pct": 1.021464738334573
+              },
+              "tvl": {
+                "value": 601943621,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/chains"
+                  ]
+                ],
+                "share_pct": 0.988487694173758
+              }
+            }
+          },
+          "Arc": {
+            "layer": "L1 or standalone",
+            "metrics": {
+              "dex_volume": {
+                "value": 15725816.58,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/dexs/chains"
+                  ]
+                ],
+                "share_pct": 0.30661050416049973
+              },
+              "stablecoins": {
+                "value": 1974338623,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/stablecoins/chains"
+                  ]
+                ],
+                "share_pct": 0.7084788315047791
+              },
+              "tvl": {
+                "value": 568733632,
+                "unit": "USD",
+                "sources": [
+                  [
+                    "DefiLlama",
+                    "https://defillama.com/chains"
+                  ]
+                ],
+                "share_pct": 0.9339515809816127
               }
             }
           }
