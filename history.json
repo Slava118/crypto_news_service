@@ -1,24 +1,7 @@
 {
   "version": 1,
   "chat_id": -1003368759312,
-  "pending": {
-    "id": 0,
-    "day": "2027-01-01",
-    "title": "U.S. Agencies Led by NSA Issue Urgent Post-Quantum Upgrade Call for Encryption",
-    "summary": "U.S. government agencies, led by the National Security Agency, have issued urgent guidance calling for an expedited phase-out and migration away from older encryption standards and pairing-based cryptography, which are widely utilized across major blockchain protocols, as quantum computing and AI threats loom.",
-    "score": 9,
-    "sentiment": 2,
-    "impact": "long_game",
-    "topics": [
-      "security",
-      "tech"
-    ],
-    "urls": [
-      "https://coindesk.com/markets/2026/12/31/u-s-agencies-led-by-nsa-call-for-urgent-post-quantum-upgrade-as-older-encryption-faces-faster-phase-out",
-      "https://theblock.co/news/defi/2026-12-31-nsa-follow-up-notice-post-quantum-migration-458072"
-    ],
-    "reserved_at": "2027-01-01T07:50:40.041138+00:00"
-  },
+  "pending": null,
   "posts": [
     {
       "id": 1,
@@ -4933,6 +4916,23 @@
       "urls": [
         "https://coindesk.com/policy/2026/12/30/new-york-says-new-stablecoin-regime-meets-genius-act-standards",
         "https://cointelegraph.com/news/new-york-overhauls-stablecoin-rules-genius-act-rollout"
+      ]
+    },
+    {
+      "id": 597,
+      "day": "2027-01-01",
+      "title": "U.S. Agencies Led by NSA Issue Urgent Post-Quantum Upgrade Call for Encryption",
+      "summary": "U.S. government agencies, led by the National Security Agency, have issued urgent guidance calling for an expedited phase-out and migration away from older encryption standards and pairing-based cryptography, which are widely utilized across major blockchain protocols, as quantum computing and AI threats loom.",
+      "score": 9,
+      "sentiment": 2,
+      "impact": "long_game",
+      "topics": [
+        "security",
+        "tech"
+      ],
+      "urls": [
+        "https://coindesk.com/markets/2026/12/31/u-s-agencies-led-by-nsa-call-for-urgent-post-quantum-upgrade-as-older-encryption-faces-faster-phase-out",
+        "https://theblock.co/news/defi/2026-12-31-nsa-follow-up-notice-post-quantum-migration-458072"
       ]
     }
   ],
